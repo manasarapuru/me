@@ -21,21 +21,26 @@ const MARKS = [
 // `demo` has `files` (each with a `name` and optionally the `jargon` that puzzles her), the closing
 // `question` she is left with (one, or several shown one after another), and a `caption`.
 // `showNames: false` leaves the windows untitled.
-export default function FilesDemo({ demo }) {
+// `paused` holds it still (as on a Projects card, until Preview is pressed): on its first frame, or,
+// with `stillOnQuestion`, with every file open and her first question showing.
+export default function FilesDemo({ demo, paused = false, stillOnQuestion = false }) {
   const files = demo.files.slice(0, SPOTS.length);
   const questions = [].concat(demo.question ?? []);
   const holdSteps = Math.max(MIN_HOLD_STEPS, questions.length * STEPS_PER_QUESTION);
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [open, setOpen] = useState(reducedMotion ? files.length : 0); // how many windows are open
+  // how many windows are open (counting on past the last while the questions show)
+  const [open, setOpen] = useState(() =>
+    paused && stillOnQuestion && questions.length ? files.length + 1 : reducedMotion ? files.length : 0
+  );
 
   useEffect(() => {
-    if (reducedMotion) return undefined;
+    if (reducedMotion || paused) return undefined;
     const timer = setInterval(
       () => setOpen((n) => (n >= files.length + holdSteps ? 0 : n + 1)),
       STEP_MS
     );
     return () => clearInterval(timer);
-  }, [reducedMotion, files.length, holdSteps]);
+  }, [reducedMotion, paused, files.length, holdSteps]);
 
   // Which closing question is showing, once every file is open (-1 before that).
   const asking =

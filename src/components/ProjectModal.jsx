@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { statusById, themeTag } from '../data.js';
-import ChatDemo from './ChatDemo.jsx';
+import { statusById, themeTag } from '../data.js';import ChatDemo from './ChatDemo.jsx';
 import FilesDemo from './FilesDemo.jsx';
 import ExplorerDemo from './ExplorerDemo.jsx';
 import DenseDemo from './DenseDemo.jsx';
@@ -9,6 +8,11 @@ import CompanionDemo from './CompanionDemo.jsx';
 import JargonDemo from './JargonDemo.jsx';
 import ToolDemo from './ToolDemo.jsx';
 import RoleFlow from './RoleFlow.jsx';
+import InfoFlow from './InfoFlow.jsx';
+import PersonaAvatar from './PersonaAvatar.jsx';
+import Iterations from './Iterations.jsx';
+import ControlsMock from './ControlsMock.jsx';
+import WireframeRounds from './WireframeRounds.jsx';
 import WorkflowTimeline from './WorkflowTimeline.jsx';
 import IOFlow from './IOFlow.jsx';
 import VideoCarousel from './VideoCarousel.jsx';
@@ -26,7 +30,11 @@ function Personas({ personas }) {
       {personas.map((persona) => (
         <article key={persona.name} className="persona" style={{ '--c': persona.color }}>
           <div className="persona-head">
-            <span className="persona-avatar" aria-hidden="true">{persona.name[0]}</span>
+            {persona.look ? (
+              <PersonaAvatar look={persona.look} />
+            ) : (
+              <span className="persona-avatar" aria-hidden="true">{persona.name[0]}</span>
+            )}
             <div>
               <p className="persona-name">
                 {persona.name}
@@ -198,6 +206,13 @@ function Body({ block }) {
       {[].concat(block.after ?? []).map((text) => (
         <p key={text}>{renderText(text)}</p>
       ))}
+      {/* a side note set apart in a tinted box, e.g. a comparison with another project */}
+      {block.aside && (
+        <aside className="modal-aside">
+          <span className="modal-aside-label">{block.aside.label}</span>
+          <p>{renderText(block.aside.text)}</p>
+        </aside>
+      )}
       {block.chat && <ChatDemo chat={block.chat} />}
       {block.files && <FilesDemo demo={block.files} />}
       {block.explorer && <ExplorerDemo demo={block.explorer} />}
@@ -206,6 +221,10 @@ function Body({ block }) {
       {block.companion && <CompanionDemo demo={block.companion} />}
       {block.jargon && <JargonDemo demo={block.jargon} />}
       {block.flow && <RoleFlow flow={block.flow} />}
+      {block.infoFlow && <InfoFlow flow={block.infoFlow} />}
+      {block.iterations && <Iterations iterations={block.iterations} />}
+      {block.controls && <ControlsMock mock={block.controls} />}
+      {block.wireframes && <WireframeRounds rounds={block.wireframes} />}
       {block.workflow && <WorkflowTimeline flow={block.workflow} />}
       {/* one flow, or several in order (e.g. iterations): the last starts open, with a shared caption under it */}
       {block.io &&
@@ -313,12 +332,27 @@ export default function ProjectModal({ project, onClose }) {
           {theme.label}
         </p>
         <h2 id="project-modal-title" className="modal-title">{project.title}</h2>
+        {project.subtitle && <p className="modal-subtitle">{project.subtitle}</p>}
         {/* under the title: the summary where there is one (it stands in for the result box), else the tagline,
             which moves into the result box when there is a result to show */}
         {project.summary ? (
           <p className="modal-tagline modal-summary">{renderText(project.summary)}</p>
         ) : (
           !project.stat && <p className="modal-tagline">{project.tagline}</p>
+        )}
+
+        {/* what sets this case study apart: its angle, and what it shows */}
+        {project.angle && (
+          <dl className="case-angle">
+            <div>
+              <dt>The angle</dt>
+              <dd>{project.angle.focus}</dd>
+            </div>
+            <div>
+              <dt>What it shows</dt>
+              <dd>{project.angle.shows}</dd>
+            </div>
+          </dl>
         )}
 
         {/* the facts about the work, each under a small label */}

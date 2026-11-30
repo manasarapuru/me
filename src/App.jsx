@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   profile,
+  credentials,
   themes,
   projects,
+  methodLine,
+  statusById,
   featuredProjects,
+  showFirst,
   showStartHere,
   skillById,
   themesOf,
@@ -11,16 +15,14 @@ import {
 import { parseEmphasis } from './text.js';
 import HeroFigure from './components/HeroFigure.jsx';
 import IntroOverlay from './components/IntroOverlay.jsx';
-import Story from './components/Story.jsx';
+import AboutPage from './components/AboutPage.jsx';
+import CoverDemo from './components/CoverDemo.jsx';
 import ProjectModal from './components/ProjectModal.jsx';
-import AboutModal from './components/AboutModal.jsx';
 import SkillModal from './components/SkillModal.jsx';
 import ContactPage from './components/ContactPage.jsx';
 import ResumePage from './components/ResumePage.jsx';
-import SocialLinks from './components/SocialLinks.jsx';
-import SocialIcons from './components/SocialIcons.jsx';
 
-function Header({ theme, onToggleTheme, onAbout }) {
+function Header({ theme, onToggleTheme }) {
   const dark = theme === 'dark';
   // On narrow screens the links fold away into a menu, opened with the button at the end of the bar.
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,16 +37,7 @@ function Header({ theme, onToggleTheme, onAbout }) {
         <nav className={`header-nav ${menuOpen ? 'is-open' : ''}`}>
           <div id="nav-links" className="nav-links">
             <a href="#explore" className="nav-link" onClick={closeMenu}>Work</a>
-            <button
-              type="button"
-              className="nav-link"
-              onClick={() => {
-                closeMenu();
-                onAbout();
-              }}
-            >
-              About me
-            </button>
+            <a href="#/about" className="nav-link" onClick={closeMenu}>About me</a>
             <a href="#/resume" className="nav-link" onClick={closeMenu}>Resume</a>
             {/* in the menu on the narrowest screens, where the button in the bar has no room */}
             <a href="#/contact" className="nav-link nav-contact" onClick={closeMenu}>Get in touch</a>
@@ -91,17 +84,22 @@ function Hero({ figureRef, headlineRef, revealed, figureVisible }) {
     <section className={`hero ${revealed ? 'is-revealed' : ''}`} id="top">
       <div className="container">
         <div className="hero-grid">
-          {/* Left blank until the intro's headline has landed on this spot, then shown in its place. */}
-          <h1 ref={headlineRef} className={`hero-statement ${figureVisible ? '' : 'is-hidden'}`}>
-            {parseEmphasis(profile.statement[0]).map((piece, i) =>
-              piece.strong ? <em key={i}>{piece.text}</em> : piece.text
-            )}
-          </h1>
+          <div className="hero-headline">
+            {/* Left blank until the intro's headline has landed on this spot, then shown in its place. */}
+            <h1 ref={headlineRef} className={`hero-statement ${figureVisible ? '' : 'is-hidden'}`}>
+              {parseEmphasis(profile.statement[0]).map((piece, i) =>
+                piece.strong ? <em key={i}>{piece.text}</em> : piece.text
+              )}
+            </h1>
+            {/* what the work is, fading in with the rest of the hero copy */}
+            <p className="hero-lede hero-copy">
+              {parseEmphasis(profile.lede).map((piece, i) => (piece.strong ? <em key={i}>{piece.text}</em> : piece.text))}
+            </p>
+          </div>
 
           <div className="hero-side">
             {/* Hidden while the intro plays; the intro's disk glides onto this spot and this one takes over. */}
             <HeroFigure figureRef={figureRef} className={figureVisible ? '' : 'is-hidden'} sceneOnly />
-            <SocialIcons ids={['linkedin']} className="hero-socials hero-copy" />
           </div>
         </div>
 
@@ -111,24 +109,159 @@ function Hero({ figureRef, headlineRef, revealed, figureVisible }) {
               {parseEmphasis(sentence).map((piece, i) => (piece.strong ? <em key={i}>{piece.text}</em> : piece.text))}
             </p>
           ))}
-          <ul className="hero-tags">
+          <ul className="hero-tags" aria-label="Skills">
             {profile.heroTags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <a href="#explore" className="hero-cue">
-            Explore my work
-            <span className="hero-cue-arrow" aria-hidden="true">↓</span>
-          </a>
+          <div className="hero-cues">
+            <a href="#explore" className="hero-cue">
+              Explore my work
+              <span className="hero-cue-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#/about" className="hero-cue">
+              My philosophy
+              <span className="hero-cue-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-// The projects under each design challenge, in the order they appear in the data.
-const challengeProjects = Object.fromEntries(themes.map((t) => [t.id, projects.filter((p) => themesOf(p).includes(t.id))]));
-const pad = (n) => String(n).padStart(2, '0');
+// The projects on the grid: a `featured` one first, then those in `showFirst`, then the rest grouped by
+// design challenge in the order they appear in the data, each with its first challenge.
+const gridRank = (p) => {
+  if (p.featured) return -1;
+  const at = showFirst.indexOf(p.id);
+  return at === -1 ? showFirst.length : at;
+};
+const gridProjects = themes
+  .flatMap((t) => projects.filter((p) => themesOf(p)[0] === t.id).map((project) => ({ project, theme: t })))
+  .sort((a, b) => gridRank(a.project) - gridRank(b.project));
+// card images, named by a project's `cover` field and kept in src/media
+const COVERS = import.meta.glob(['./media/*.{png,jpg,jpeg,webp}', './docs/ucsc.png'], { eager: true, query: '?url', import: 'default' });
+
+// A project card: an image area, then the role and facts, title, one line and the link.
+// A project with a `coverDemo` shows its still, and plays its animation while the image is pointed at (or
+// the card is tabbed to). Its button plays it too, and then keeps it playing until it's stopped.
+const HOVER_MS = 300; // how long the pointer rests on the image before it plays
+function WorkCard({ project: p, onOpen }) {
+  const [previewing, setPreviewing] = useState(false);
+  const soon = p.comingSoon;
+  const hoverTimer = useRef(null);
+  const pinned = useRef(false); // played with the button, so leaving doesn't stop it
+  const stopped = useRef(false); // stopped with the button, so hovering doesn't restart it until the pointer leaves
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+
+  const canPlay = p.coverDemo && !soon;
+  const play = (delay) => {
+    if (!canPlay || stopped.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setPreviewing(true), delay);
+  };
+  const leave = () => {
+    clearTimeout(hoverTimer.current);
+    stopped.current = false;
+    if (!pinned.current) setPreviewing(false);
+  };
+  const toggle = () => {
+    clearTimeout(hoverTimer.current);
+    pinned.current = !previewing;
+    stopped.current = previewing;
+    setPreviewing(!previewing);
+  };
+  // a bare file name is in src/media; a path (e.g. docs/ucsc.png) is from src
+  const cover = p.cover && COVERS[p.cover.includes('/') ? `./${p.cover}` : `./media/${p.cover}`];
+
+  return (
+    <article className={`work-card ${soon ? 'is-soon' : 'is-link'} ${p.featured ? 'is-featured' : ''}`}>
+      {/* clicking the image (but not its button) opens the case study, like the rest of the card */}
+      <div
+        className="work-cover"
+        onClick={soon ? undefined : onOpen}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && play(HOVER_MS)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && leave()}
+      >
+        {p.coverDemo ? (
+          // the demo's first frame, played from there once Preview is pressed
+          <CoverDemo project={p} playing={previewing} />
+        ) : cover ? (
+          <img src={cover} alt="" loading="lazy" />
+        ) : (
+          !p.coverBlank && <span className="work-cover-label" aria-hidden="true">{p.short}</span>
+        )}
+        {p.coverDemo && !soon && (
+          <button
+            type="button"
+            className={`work-preview ${previewing ? 'is-on' : ''}`}
+            aria-pressed={previewing}
+            onClick={(e) => {
+              e.stopPropagation();
+              toggle();
+            }}
+          >
+            {previewing ? (
+              <>
+                <span className="work-preview-icon" aria-hidden="true">■</span>Stop preview
+              </>
+            ) : (
+              <>
+                <span className="work-preview-icon" aria-hidden="true">▶</span>Preview mockup
+              </>
+            )}
+          </button>
+        )}
+      </div>
+
+      {/* the card's text, as one button that opens the case study (plain text while it's coming soon) */}
+      {(() => {
+        const Body = soon ? 'div' : 'button';
+        return (
+          <Body
+            className="work-body"
+            {...(soon
+              ? {}
+              : {
+                  type: 'button',
+                  onClick: onOpen,
+                  onFocus: (e) => e.currentTarget.matches(':focus-visible') && play(0),
+                  onBlur: leave,
+                })}
+          >
+            {p.featured && <span className="work-pin">Featured case study</span>}
+            {/* the top line: the role, then the facts (year · how far it got, left off while coming soon · where) */}
+            <span className="work-meta">
+              {p.ownership && (
+                <span className={`work-theme is-${p.ownership}`}>
+                  {{ owned: 'Owned', contributed: 'Contributed', 'co-owned': 'Co-Host & Production Manager' }[p.ownership]}
+                </span>
+              )}
+              {[p.year, !p.featured && p.status !== 'soon' && statusById[p.status]?.label, p.place].filter(Boolean).map((fact) => (
+                <span key={fact} className="work-fact">{fact}</span>
+              ))}
+            </span>
+            <span className="work-title">{p.title}</span>
+            {(p.subtitle || p.angle) && <span className="work-angle">{p.subtitle ?? p.angle.focus}</span>}
+            {/* a featured project's main result, before and after */}
+            {p.featured && p.stat && (
+              <span className="work-stat">
+                <span className="work-stat-figures">
+                  {p.stat.from} <span aria-label="to">→</span> <strong>{p.stat.to}</strong>
+                </span>
+                <span className="work-stat-label">{p.stat.label}</span>
+              </span>
+            )}
+            <span className="work-foot">
+              {soon ? <span className="work-soon">Coming soon</span> : <>View case study <span aria-hidden="true">→</span></>}
+            </span>
+          </Body>
+        );
+      })()}
+    </article>
+  );
+}
 
 function Explorer({ onOpenProject }) {
   const featured = showStartHere
@@ -140,57 +273,21 @@ function Explorer({ onOpenProject }) {
       <div className="container">
         <header className="section-head reveal">
           <h2 className="section-title is-accent">Projects</h2>
+          {/* how every project runs, in a sentence */}
+          <p className="method-line">{methodLine}</p>
         </header>
         {/* the reveal sits on a wrapper: the scroll reveal adds a class to it, which React would drop on re-render */}
         <div className="reveal">
         <div className="explorer-card">
           <div className="explorer-main">
-            <div className="explorer-intro">
-              <div>
-                <h2 className="explorer-title">Where the gap shows up.</h2>
-                <p className="explorer-text">
-                  In practice, the gap between what software makes possible and what people can actually do with it
-                  takes different forms. I explore three recurring design challenges through my past work.
-                </p>
-              </div>
-            </div>
-
-            {/* one card per design challenge: its number, name and question, then links to its projects */}
-            <ol className="challenge-cards">
-              {themes.map((t, i) => {
-                const list = challengeProjects[t.id];
-                return (
-                  <li key={t.id} className="challenge-card" style={{ '--c': t.color }}>
-                    <span className="challenge-num">{pad(i + 1)}.</span>
-                    <h3 className="challenge-title">{t.label}</h3>
-                    <p className="challenge-question">{t.question}</p>
-                    <div className="challenge-foot">
-                      <span className="challenge-count">
-                        {list.length ? `${pad(list.length)} ${list.length === 1 ? 'project' : 'projects'}` : 'No projects yet'}
-                      </span>
-                      <ul className="challenge-projects">
-                        {list.map((p) => (
-                          <li key={p.id}>
-                            {/* a project still being written up is listed, greyed out, but can't be opened yet */}
-                            {p.comingSoon ? (
-                              <span className="challenge-link is-soon">
-                                {p.title}
-                                <span className="challenge-soon">Coming soon</span>
-                              </span>
-                            ) : (
-                              <button type="button" className="challenge-link" onClick={() => onOpenProject(p.id)}>
-                                {p.title}
-                                <span aria-hidden="true"> ↗</span>
-                              </button>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+            {/* one card per project, grouped by design challenge: an image, the challenge, the title and its angle */}
+            <ul className="work-grid">
+              {gridProjects.map(({ project: p }) => (
+                <li key={p.id} className={p.featured ? 'is-featured' : undefined}>
+                  <WorkCard project={p} onOpen={() => onOpenProject(p.id)} />
+                </li>
+              ))}
+            </ul>
 
             {/* a shortcut for anyone skimming: two projects to start with, and what each shows */}
             {featured.length > 0 && (
@@ -225,7 +322,7 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
-  const page = hash === '#/contact' ? 'contact' : hash === '#/resume' ? 'resume' : 'home';
+  const page = { '#/contact': 'contact', '#/resume': 'resume', '#/about': 'about' }[hash] ?? 'home';
 
   // Start the contact page at the top; coming back, scroll to the section the link asked for.
   useEffect(() => {
@@ -251,7 +348,6 @@ export default function App() {
   // Only one popup is open at a time: { type: 'about' | 'skill' | 'project', id? } or null.
   const [modal, setModal] = useState(null);
   const closeModal = useCallback(() => setModal(null), []);
-  const openAbout = () => setModal({ type: 'about' });
   const openSkill = (id) => setModal({ type: 'skill', id });
   const openProject = (id) => setModal({ type: 'project', id });
 
@@ -297,7 +393,7 @@ export default function App() {
           onDone={introDone}
         />
       )}
-      <Header theme={theme} onToggleTheme={toggleTheme} onAbout={openAbout} />
+      <Header theme={theme} onToggleTheme={toggleTheme} />
       {page === 'contact' ? (
         <main>
           <ContactPage />
@@ -305,6 +401,10 @@ export default function App() {
       ) : page === 'resume' ? (
         <main>
           <ResumePage />
+        </main>
+      ) : page === 'about' ? (
+        <main>
+          <AboutPage />
         </main>
       ) : (
         <main>
@@ -314,21 +414,27 @@ export default function App() {
             revealed={intro !== 'playing'}
             figureVisible={intro === 'done'}
           />
-          <Story />
+          {/* the credentials, between the hero and the projects */}
+          <section className="credentials" id="education">
+            <div className="container">
+              <header className="section-head">
+                <h2 className="section-title is-accent">Education</h2>
+              </header>
+              <ul className="credentials-list">
+                {credentials.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
           <Explorer onOpenProject={openProject} />
         </main>
       )}
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <SocialLinks />
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
       </footer>
-
-      {modal?.type === 'about' && (
-        <AboutModal onClose={closeModal} />
-      )}
 
       {modal?.type === 'skill' && (
         <SkillModal skill={skillById[modal.id]} onClose={closeModal} onOpenProject={openProject} />

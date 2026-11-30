@@ -24,10 +24,16 @@
 
   /* The text sizes used in the case studies: running text, secondary text, captions, and the small
      capitals labels. Titles and figures are set in the serif at their own sizes. */
-  --fs-body: 16px;
-  --fs-small: 14px;
-  --fs-caption: 13px;
+  --fs-body: 17px;
+  --fs-small: 15px;
+  --fs-caption: 13.5px;
   --fs-label: 12px;
+
+  /* The page-level scale (About page, philosophy, principles, How I work, project cards): a serif
+     title, a sans heading for cards and steps, and the larger running text. */
+  --fs-title: clamp(1.625rem, 2.6vw, 2.125rem);
+  --fs-heading: clamp(18px, 1.4vw, 20px);
+  --fs-lead: clamp(16.5px, 1.35vw, 19px);
 
   --radius: 14px;
   --radius-sm: 10px;
@@ -107,11 +113,13 @@ section[id] {
   scroll-margin-top: 64px;
 }
 
+/* the page's content column: wide enough to use most of a large screen, with side padding that grows
+   with the window */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(24px, 3.5vw, 48px);
 }
 
 .eyebrow {
@@ -150,7 +158,7 @@ section[id] {
 
 .brand-name {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 19px;
   letter-spacing: -0.01em;
 }
 
@@ -170,9 +178,9 @@ button.nav-link {
 
 .nav-link {
   padding: 8px 12px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 500;
-  color: var(--on-navy-muted);
+  color: #d5deea;
   text-decoration: none;
   border-radius: 8px;
   transition: color 0.15s;
@@ -191,6 +199,11 @@ button.nav-link {
   border-radius: 8px;
   text-decoration: none;
   transition: background 0.15s, transform 0.15s;
+}
+
+.header-nav > .btn {
+  padding: 10px 18px;
+  font-size: 16px;
 }
 
 .btn-primary {
@@ -306,23 +319,26 @@ button.nav-link {
 }
 
 /* The row of pills under the hero's supporting line. */
+/* plain text separated by dots, so it doesn't read as buttons next to the calls to action */
 .hero-tags {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 6px 0;
   margin: 36px 0 0;
   padding: 0;
 }
 
 .hero-tags li {
-  padding: 6px 16px;
   font-size: 15px;
   font-weight: 500;
-  color: #d5deea;
-  border: 1px solid var(--navy-line);
-  border-radius: 999px;
+  color: var(--on-navy-muted);
+}
+
+.hero-tags li:not(:last-child)::after {
+  content: '·';
+  margin: 0 12px;
 }
 
 .social-icon {
@@ -681,9 +697,25 @@ button.nav-link {
 .hero-statement {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  font-size: clamp(2.25rem, 5.2vw, 4.25rem);
   line-height: 1.15;
   letter-spacing: -0.015em;
+}
+
+/* highlighted words in the line under the headline, in the site's accent like the headline's */
+.hero-lede em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--accent-bright);
+}
+
+/* the line under the headline: what the work is */
+.hero-lede {
+  max-width: 48em;
+  margin-top: 22px;
+  font-size: clamp(18px, 1.7vw, 23px);
+  line-height: 1.55;
+  color: #d5deea;
 }
 
 .hero-statement em {
@@ -947,7 +979,7 @@ button.nav-link {
 .slide-title {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
@@ -960,10 +992,412 @@ button.nav-link {
 
 .slide-body {
   margin-top: 20px;
-  max-width: 76ch;
-  font-size: clamp(15px, 1.2vw, 16.5px);
+  max-width: 92ch;
+  font-size: clamp(16.5px, 1.35vw, 19px);
   line-height: 1.65;
   color: var(--ink-2);
+}
+
+/* Design principles: a pinned index on the left; on the right, one principle per screen-height block,
+   dimmed until it reaches the middle of the screen. */
+.principles {
+  padding: 88px 0 24px;
+}
+
+.principles-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.principles-index {
+  position: sticky;
+  top: calc(50vh - 140px);
+}
+
+.principles-index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 1px solid var(--line);
+}
+
+.principles-index-link {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  margin-left: -1px;
+  padding: 10px 0 10px 18px;
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  text-align: left;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.principles-index-link:hover {
+  color: var(--ink);
+}
+
+.principles-index-link.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  border-left-color: var(--accent);
+}
+
+.principles-index-num {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.principles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.principle {
+  min-height: 62vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(170px, 19vw, 260px);
+  align-items: center;
+  gap: 48px;
+  padding: 32px 0;
+  opacity: 0.3;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.principle.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.principle-num {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.principle-title {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.principle-text {
+  margin-top: 16px;
+  max-width: 60ch;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.principle-label {
+  margin-top: 28px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.principle-tags {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.principle-tags li {
+  padding: 5px 12px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.principle-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The illustration beside each principle, on a soft tinted disc */
+.principle-visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 14%;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface-2) 70%);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.principle-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.principle-art * {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pa-line {
+  fill: none;
+  stroke: var(--ink-2);
+}
+
+rect.pa-line,
+rect.pa-soft {
+  fill: var(--surface);
+}
+
+.pa-soft {
+  fill: none;
+  stroke: var(--line-strong);
+}
+
+.pa-fill {
+  fill: var(--surface);
+}
+
+.principle-art .pa-tint {
+  fill: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.pa-accent {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.pa-accent-line {
+  fill: none;
+  stroke: var(--accent);
+}
+
+.pa-ink {
+  fill: var(--ink-2);
+  stroke: none;
+}
+
+.pa-dot {
+  fill: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  stroke: none;
+}
+
+/* dashed connections that flow while the principle is in focus */
+.pa-flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-dasharray: 3 7;
+}
+
+.principle.is-active .pa-flow {
+  animation: pa-flow 1.2s linear infinite;
+}
+
+@keyframes pa-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* the moving parts: each settles into place when its principle comes into focus */
+.principle-art g {
+  transform-box: view-box;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease;
+}
+
+/* organize: the hierarchy fills in tier by tier */
+.pa-understanding .pa-tier-1,
+.pa-understanding .pa-tier-2 {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.principle.is-active .pa-understanding .pa-tier-1 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+
+.principle.is-active .pa-understanding .pa-tier-2 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.35s;
+}
+
+/* mental models: the layout in mind and on screen drift into line */
+.pa-mental-models .pa-think {
+  transform: translate(-4px, 6px);
+}
+
+.pa-mental-models .pa-screen {
+  transform: translate(4px, -6px);
+}
+
+.principle.is-active .pa-mental-models .pa-think,
+.principle.is-active .pa-mental-models .pa-screen {
+  transform: none;
+}
+
+/* depth: the layers behind fan out to show what the front one keeps */
+.principle.is-active .pa-depth .pa-layer-2 {
+  transform: translate(12px, 12px);
+}
+
+.principle.is-active .pa-depth .pa-layer-3 {
+  transform: translate(24px, 24px);
+}
+
+.pa-depth .pa-layer-1 {
+  transform: translate(-10px, -10px);
+}
+
+.pa-depth .pa-layer-2 {
+  transform: translate(-10px, -10px);
+}
+
+.pa-depth .pa-layer-3 {
+  transform: translate(-10px, -10px);
+}
+
+.principle.is-active .pa-depth .pa-layer-1 {
+  transform: none;
+}
+
+/* lasts: the blocks stack up row by row */
+.pa-lasts .pa-row-1,
+.pa-lasts .pa-row-2,
+.pa-lasts .pa-row-3 {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.principle.is-active .pa-lasts .pa-row-1 {
+  opacity: 1;
+  transform: none;
+}
+
+.principle.is-active .pa-lasts .pa-row-2 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.2s;
+}
+
+.principle.is-active .pa-lasts .pa-row-3 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.4s;
+}
+
+/* narrow screens: no pinned index, the principles simply stack at full strength, the illustration above the text */
+@media (max-width: 860px) {
+  .principles-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .principles-index {
+    display: none;
+  }
+  .principle {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    opacity: 1;
+    transform: none;
+  }
+  .principle-visual {
+    order: -1;
+    width: 140px;
+  }
+  /* with nothing coming into focus, every illustration shows in its finished state */
+  .principle-art g {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principle,
+  .principle-art g {
+    transition: none;
+    transform: none;
+  }
+  .principle-art g {
+    opacity: 1;
+  }
+  .principle.is-active .pa-flow {
+    animation: none;
+  }
+}
+
+/* Design philosophy: the line the paragraphs build to, set apart with a rule in the accent colour */
+.philosophy-text {
+  min-width: 0;
+}
+
+/* the philosophy's title and paragraphs on the page-level scale */
+/* set below the subheader in rank: the title as a lead line, the pull quote a step smaller */
+.philosophy .slide-title {
+  font-family: var(--sans);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.philosophy .philosophy-pull {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+.philosophy .slide-body {
+  font-size: var(--fs-lead);
+}
+
+/* the panel without the avatar column: the text takes the full width */
+.story-grid.is-text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.philosophy-pull {
+  margin: 24px 0 4px;
+  padding-left: 18px;
+  max-width: 60ch;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+}
+
+.philosophy-pull + .slide-body {
+  margin-top: 24px;
 }
 
 .slide-body + .slide-body {
@@ -1355,9 +1789,39 @@ button.nav-link {
 .section-head .section-title.is-accent {
   color: var(--accent);
 }
+
+/* The About page's three levels: the page title (About me), section titles (the name, Design philosophy,
+   Design principles) each opening a new part under a full-width rule, and the content titles inside them. */
+.about-page .section-head .section-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  letter-spacing: 0.02em;
+}
+
+.about-page .section-head {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* the sections under a subheader need less space above, since the rule now separates them */
+.story.philosophy,
+.principles {
+  padding-top: 56px;
+}
+
+.section-subtitle {
+  padding-top: 40px;
+  font-family: var(--serif);
+  font-size: clamp(1.625rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  border-top: 1px solid var(--line-strong);
+}
 .section-sub {
   margin-top: 10px;
-  font-size: clamp(15.5px, 1.3vw, 17px);
+  font-size: clamp(16.5px, 1.4vw, 19px);
   line-height: 1.55;
   color: var(--ink-2);
 }
@@ -1446,6 +1910,513 @@ button.nav-link {
   overflow: hidden;
 }
 
+/* how every project runs, in a sentence under the Projects heading */
+.section-head .method-line {
+  max-width: 46em;
+  margin-top: 14px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* The project grid: three cards a row (two, then one, on narrower screens). Each card has an image (or, until there is
+   one, a panel tinted in its challenge's colour), the challenge name, the title, a one-line angle and a link. */
+.work-grid {
+  list-style: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 1100px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* every card uses the site's own accent */
+.work-grid > li {
+  --c: var(--accent);
+  display: flex;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.work-card.is-link .work-cover {
+  cursor: pointer;
+}
+
+.work-card.is-link:hover,
+.work-card.is-link:focus-within {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.work-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.work-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.4s ease;
+}
+
+.work-card.is-link:hover .work-cover img {
+  transform: scale(1.03);
+}
+
+/* Preview mockup: a pill in the image's lower corner that loads and plays the demo, then stops it */
+.work-preview {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 11px;
+  font: inherit;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: #fff;
+  background: rgba(11, 18, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.work-preview:hover,
+.work-preview:focus-visible {
+  background: rgba(11, 18, 32, 0.92);
+}
+
+.work-preview-icon {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--accent-bright);
+}
+
+/* the tool demo on a card: laid out at full size, then shrunk and centred (see CoverDemo.jsx) */
+.work-cover {
+  position: relative;
+}
+
+.cover-demo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cover-demo-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* on a card, a demo shows without its caption or note */
+.cover-demo figcaption,
+.cover-demo .demo-note {
+  display: none;
+}
+
+/* until Preview is pressed, a card's demo is a still picture: nothing fades, pops or blinks in */
+.cover-demo.is-still *,
+.cover-demo.is-still *::before,
+.cover-demo.is-still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.cover-demo .explorer-demo,
+.cover-demo .files-demo,
+.cover-demo .chat-demo,
+.cover-demo .tool-demo {
+  margin: 0;
+}
+
+/* a live site, at desktop size, filling the image area from the top */
+.cover-embed {
+  display: block;
+  width: 100%;
+  height: 800px;
+  background: #fff;
+  border: 0;
+}
+
+.work-cover-label {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+/* the card's text: one button (a plain block while it's coming soon) */
+.work-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: 22px 24px 24px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+button.work-body {
+  cursor: pointer;
+}
+
+button.work-body:focus-visible {
+  outline: none;
+}
+
+.work-title,
+.work-angle {
+  display: block;
+}
+
+.work-theme {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+
+/* the pinned project: one dark panel the grid's full width, its image beside a few lines of text */
+.work-grid > li.is-featured {
+  grid-column: 1 / -1;
+  /* sets the featured project apart from the rest */
+  margin-bottom: 40px;
+  padding: 28px;
+  background: #0a1628;
+  border-radius: calc(var(--radius) + 6px);
+}
+
+/* a lighter navy on the dark page, so the panel still shows */
+[data-theme='dark'] .work-grid > li.is-featured {
+  background: #1b2f4d;
+}
+
+.work-grid .work-card.is-featured,
+.work-grid .work-card.is-featured:hover,
+.work-grid .work-card.is-featured:focus-within {
+  gap: 24px;
+  overflow: visible;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.work-card.is-featured .work-cover {
+  border: 0;
+  border-radius: 12px;
+}
+
+/* light text on the navy, in either theme */
+.work-card.is-featured .work-body {
+  --ink: #f3f6fa;
+  --ink-2: #c9d3e0;
+  --muted: #a9b6c8;
+  --accent: #5fd3b8;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+}
+
+.work-card.is-featured .work-body > * {
+  margin: 0;
+}
+
+.work-pin {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.work-card.is-featured .work-body > .work-title {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.work-card.is-featured .work-body > .work-angle {
+  margin-top: 8px;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+
+.work-card.is-featured .work-body > .work-stat {
+  display: block;
+  margin-top: 24px;
+}
+
+.work-stat-figures {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--ink-2);
+}
+
+.work-stat-figures strong {
+  color: var(--accent);
+}
+
+.work-stat-label {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+/* a solid button, like the hero's */
+.work-card.is-featured .work-body > .work-foot {
+  margin-top: 26px;
+  padding: 11px 20px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: #0a1628;
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+.work-card.is-featured:hover .work-foot {
+  background: #7fe0c9;
+}
+
+/* who, when and where, as a quiet last line */
+.work-card.is-featured .work-body > .work-meta {
+  order: 1;
+  margin-top: 18px;
+  font-size: var(--fs-caption);
+}
+
+.work-card.is-featured .work-theme {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .work-grid > li.is-featured {
+    padding: 40px;
+  }
+
+  .work-grid .work-card.is-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+}
+
+.work-theme.is-owned {
+  color: var(--accent);
+}
+
+.work-theme.is-contributed {
+  color: var(--ink-2);
+}
+
+.work-theme.is-co-owned {
+  color: var(--ink-2);
+}
+
+.work-title {
+  margin-top: 10px;
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.work-angle {
+  margin-top: 8px;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* the principles a project shows: small outlined tags under its line */
+.work-principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+
+.work-principles > span {
+  padding: 3px 10px;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* the card's top line: the role in coloured capitals, then the facts in grey, each after a dot.
+   It wraps between items, never inside one. */
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0;
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.work-fact {
+  white-space: nowrap;
+}
+
+.work-meta > * + *::before {
+  content: '·';
+  margin: 0 8px;
+  color: var(--muted);
+}
+
+.work-foot {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* The regular cards, three to a row: the same parts in the same places on each, with the role on its own
+   line, the principles as plain text and the link along the bottom. */
+.work-card:not(.is-featured) .work-body {
+  padding: 18px 20px 20px;
+}
+
+.work-card:not(.is-featured) .work-theme {
+  flex-basis: 100%;
+  margin-bottom: 2px;
+}
+
+/* the facts start their own line, so no dot before the first */
+.work-card:not(.is-featured) .work-theme + .work-fact::before {
+  content: none;
+}
+
+.work-card:not(.is-featured) .work-fact {
+  white-space: normal;
+}
+
+.work-card:not(.is-featured) .work-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.work-card:not(.is-featured) .work-angle {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.work-card:not(.is-featured) .work-principles {
+  gap: 2px 0;
+  margin-top: 12px;
+}
+
+.work-card:not(.is-featured) .work-principles > span {
+  padding: 0;
+  font-size: var(--fs-caption);
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+
+.work-card:not(.is-featured) .work-principles > span + span::before {
+  content: '·';
+  margin: 0 8px;
+}
+
+.work-card:not(.is-featured) .work-foot {
+  padding-top: 16px;
+}
+
+.work-card:not(.is-featured) .work-preview {
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  font-size: var(--fs-label);
+}
+
+/* a project not yet ready: greyed out, not clickable, with a small tag in place of the link */
+.work-card.is-soon {
+  cursor: default;
+}
+
+.work-card.is-soon .work-cover,
+.work-card.is-soon .work-body > :not(.work-foot) {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+.work-soon {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+[data-theme='dark'] .work-theme,
+[data-theme='dark'] .work-cover-label {
+  color: color-mix(in srgb, var(--c) 50%, #fff);
+}
+
 /* The design challenges: a card each, side by side. A number in the challenge's colour, its name and
    question, then (ruled off, at the foot so the rules line up) how many projects and a link to each. */
 .challenge-cards {
@@ -1484,7 +2455,7 @@ button.nav-link {
 
 .challenge-question {
   margin-top: 14px;
-  font-size: var(--fs-body);
+  font-size: clamp(16.5px, 1.3vw, 18px);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -1740,7 +2711,7 @@ button.nav-link {
 .explorer-text {
   max-width: 105ch;
   margin-top: 14px;
-  font-size: clamp(15px, 1.2vw, 16.5px);
+  font-size: clamp(16.5px, 1.35vw, 19px);
   line-height: 1.7;
   color: var(--ink-2);
 }
@@ -2535,6 +3506,31 @@ button.nav-link {
   }
 }
 
+/* The case study's angle and what it shows: two short lines side by side, each under a small label
+   in the accent, so a skimming reader can tell this case study from the others at a glance. */
+.case-angle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 28px;
+  margin: 20px 0 0;
+}
+
+.case-angle dt {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.case-angle dd {
+  margin: 4px 0 0;
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
 /* the full-screen toggle, just left of the close button */
 .modal-close.modal-expand {
   right: 60px;
@@ -2568,6 +3564,16 @@ button.nav-link {
   font-size: 30px;
   line-height: 1.2;
   letter-spacing: -0.015em;
+}
+
+/* what the work was, under a case study's short title */
+.modal-subtitle {
+  margin-top: 6px;
+  padding-right: 40px;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 
 .modal-tagline {
@@ -2780,7 +3786,8 @@ button.nav-link {
 
 .project-tabs {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin-top: 96px;
   border-bottom: 1px solid var(--line-strong);
 }
@@ -3112,6 +4119,231 @@ button.nav-link {
 .io-wireframe-caption {
   font-size: var(--fs-caption);
   color: #5a6577;
+}
+
+/* Rounds of wireframes: a full-width sketch with its numbered key. */
+.wf-rounds {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+/* a section with rounds takes the window's full width, its heading on top, so the diagrams fit */
+.project-sections .modal-section:has(.wf-rounds) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 14px;
+}
+
+/* each round on its own panel: neutral, then the accent's tint */
+.wf-round {
+  --round: var(--ink-2);
+  padding: 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+}
+
+.wf-round:nth-child(even) {
+  --round: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+}
+
+.wf-round + .wf-round {
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .wf-round {
+    padding: 14px;
+  }
+}
+
+/* what led to the round, as running text under its label */
+.project-sections .wf-round .wf-from {
+  margin: 0 0 14px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.project-sections .wf-round .wf-label {
+  margin: 0 0 10px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--round);
+}
+
+/* names the two halves of a round: its flow and its wireframe */
+.wf-rounds .wf-sub {
+  margin: 18px 0 8px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* A user flow drawn as a flowchart, in its round's colour. */
+.project-sections .wf-round .user-flow {
+  margin: 0;
+}
+
+.user-flow-box {
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.user-flow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.user-flow svg.is-tall {
+  display: none;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .user-flow svg.is-wide {
+    display: none;
+  }
+
+  .user-flow svg.is-tall {
+    display: block;
+  }
+}
+
+.user-flow-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.user-flow-head {
+  fill: var(--muted);
+}
+
+.user-flow-node rect,
+.user-flow-node polygon {
+  fill: var(--surface);
+  stroke: var(--round);
+  stroke-width: 1.5;
+}
+
+.user-flow-node.is-end rect {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.user-flow-node.is-new rect,
+.user-flow-node.is-new polygon {
+  fill: color-mix(in srgb, var(--round) 24%, var(--surface));
+}
+
+.user-flow text {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.user-flow-node.is-end text {
+  fill: var(--surface);
+}
+
+.user-flow-node.is-end.is-new text {
+  fill: var(--ink);
+}
+
+.user-flow-node.is-end.is-new rect {
+  stroke: var(--round);
+}
+
+.user-flow .user-flow-label {
+  font-size: 12px;
+  fill: var(--ink-2);
+}
+
+.user-flow-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: var(--fs-caption);
+  color: var(--ink-2);
+}
+
+.user-flow-legend span {
+  width: 16px;
+  height: 12px;
+  background: color-mix(in srgb, var(--round) 24%, var(--surface));
+  border: 1.5px solid var(--round);
+}
+
+/* the sketches are drawn on white, in either theme */
+.wf-sheet {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.wf-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-sections .wf-round .wf-key {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 18px 28px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.project-sections .wf-round .wf-key li {
+  margin-top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.wf-key strong {
+  color: var(--ink);
+}
+
+.project-sections .wf-round .wf-key[hidden] {
+  display: none;
+}
+
+.project-sections .wf-round .wf-key p {
+  margin: 2px 0 0;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* outlined, like the numbers drawn on the sketches */
+.wf-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--round);
+  border: 1.5px solid var(--round);
+  border-radius: 50%;
 }
 
 /* a note that a stage has no step: plain muted text, no box or number */
@@ -4302,6 +5534,23 @@ button.nav-link {
   }
 }
 
+/* tall enough for its fullest screen, so the window holds its size as it plays */
+.tool-demo:not(.is-annotated) .tool-app {
+  min-height: 440px;
+}
+
+.tool-demo .tool-failed {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #dc2626;
+}
+
+[data-theme='dark'] .tool-demo .tool-failed {
+  color: #f87171;
+}
+
 .tool-actions {
   display: flex;
   flex-direction: column;
@@ -4666,6 +5915,517 @@ button.nav-link {
 
 .role-flow .chat-caption {
   margin-top: 10px;
+}
+
+/* A side note under a section, such as a comparison with another project: a light accent tint. */
+.modal-aside {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.modal-aside-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-aside p {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* A design's iterations in order: each image beside what changed, joined by a line down the side. */
+.iterations {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.iteration {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.iteration.is-final {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.iteration-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.iteration-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.iteration-placeholder {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+.iteration-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.iteration-title {
+  margin: 4px 0 6px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.iteration-copy p {
+  margin: 0 0 8px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.iteration-flow {
+  grid-column: 1 / -1;
+}
+
+.iteration-flow .info-flow {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .iteration {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A still mock of a row of search controls, with numbered markers and a key. */
+.controls-mock {
+  margin: 18px 0 0;
+}
+
+.controls-mock-window {
+  padding: 18px 16px 112px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.controls-mock-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.controls-mock-field {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.controls-mock-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.controls-mock-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+.controls-mock-input.is-typing {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.controls-mock-caret {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.controls-mock-input,
+.controls-mock-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* a field that only appears when the analysis needs it */
+.controls-mock-field.is-extra .controls-mock-input {
+  border-style: dashed;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+}
+
+.controls-mock-suggest {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  padding: 4px;
+  font-size: var(--fs-caption);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* too narrow for a row: the fields stack and the suggestions push down rather than cover the next */
+@media (max-width: 760px) {
+  .controls-mock-window {
+    padding-bottom: 18px;
+  }
+
+  .controls-mock-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls-mock-window .controls-mock-suggest {
+    position: static;
+  }
+
+  .controls-mock-button {
+    text-align: center;
+  }
+}
+
+.controls-mock-suggest span {
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: var(--ink-2);
+}
+
+.controls-mock-suggest .is-on {
+  color: var(--ink);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.controls-mock-button {
+  flex: none;
+  padding: 8px 16px;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 8px;
+}
+
+.controls-mock-marker {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.controls-mock-key {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.controls-mock-key li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.controls-mock-key strong {
+  color: var(--ink);
+}
+
+.controls-mock .chat-caption {
+  margin-top: 10px;
+}
+
+/* How information moves through a system: stages left to right. */
+.info-flow {
+  margin: 20px 0 0;
+}
+
+.info-flow-box {
+  padding: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+/* several paths, one per row, each named on its left */
+.info-flow-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.info-flow-row {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.info-flow-row + .info-flow-row {
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.info-flow-row-label {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .info-flow-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* the stages in a row, with an arrow (and what happens along it) between each */
+.info-flow-track {
+  list-style: none;
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+}
+
+.info-flow-stage {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* a stage set apart, e.g. the steps a tool now takes on the user's behalf */
+.info-flow-stage.is-highlight {
+  flex-grow: 1.4;
+  padding: 8px;
+  margin: -8px 0;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 12px;
+}
+
+/* what a stage is, over its boxes */
+.info-flow-group {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--accent);
+}
+
+.info-flow-arrow {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 26px;
+}
+
+.info-flow-arrow.has-label {
+  width: 96px;
+  padding: 0 6px;
+}
+
+.info-flow-arrow-label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+/* a line with a head */
+.info-flow-arrow-head {
+  position: relative;
+  align-self: stretch;
+  height: 1.5px;
+  margin: 0 2px;
+  background: var(--accent);
+}
+
+.info-flow-arrow-head::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1.5px solid var(--accent);
+  border-right: 1.5px solid var(--accent);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.info-flow-nodes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.info-flow-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+}
+
+/* an outside source, such as a database or public search tool */
+.info-flow-node.is-source {
+  border-style: dashed;
+}
+
+.info-flow-name {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.info-flow-note {
+  font-size: var(--fs-label);
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* work that goes back and forth: an arrow from the last stage back to the first, under the row */
+.info-flow-loop {
+  position: relative;
+  height: 26px;
+  margin: 6px 10% 0;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.info-flow-loop::before {
+  content: '▲';
+  position: absolute;
+  top: -9px;
+  left: -6.5px;
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.info-flow-loop span {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 8px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--surface-2);
+}
+
+.info-flow .chat-caption {
+  margin-top: 10px;
+}
+
+/* too narrow for a row: the stages stack, with the arrows pointing down */
+@media (max-width: 760px) {
+  .info-flow-track {
+    flex-direction: column;
+  }
+
+  .info-flow-stage.is-highlight {
+    margin: 0;
+  }
+
+  .info-flow-arrow,
+  .info-flow-arrow.has-label {
+    flex-direction: row;
+    width: auto;
+    min-height: 28px;
+    padding: 4px 0;
+  }
+
+  .info-flow-arrow-head {
+    align-self: stretch;
+    order: -1;
+    width: 1.5px;
+    height: auto;
+    min-height: 20px;
+    margin: 2px 0;
+  }
+
+  .info-flow-arrow-head::after {
+    top: auto;
+    right: auto;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  .info-flow-loop {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -6128,6 +7888,41 @@ ul.modal-chips li + li {
   border-radius: 50%;
 }
 
+/* an illustrated portrait in place of the initial */
+.persona-avatar.is-drawn {
+  width: 44px;
+  height: 44px;
+  background: none;
+}
+
+.persona-avatar-bg {
+  fill: color-mix(in srgb, var(--c) 14%, var(--surface));
+}
+
+.persona-avatar-shirt {
+  fill: var(--c);
+}
+
+.persona-avatar-ink {
+  fill: #1f2937;
+}
+
+.persona-avatar-gold {
+  fill: #d4a017;
+}
+
+/* a fold line in a headscarf */
+.persona-avatar-fold {
+  filter: brightness(0.85);
+}
+
+.persona-avatar-line {
+  fill: none;
+  stroke: #1f2937;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
 .persona-name {
   display: flex;
   flex-wrap: wrap;
@@ -6215,7 +8010,7 @@ ul.modal-chips li + li {
     grid-template-columns: 1fr;
   }
   .project-tabs {
-    gap: 20px;
+    gap: 12px 20px;
   }
 }
 
@@ -6643,6 +8438,99 @@ ul.modal-chips li + li {
   padding: 56px 0 72px;
 }
 
+/* The About page: the photo beside the name, role and introduction, then the philosophy and principles */
+.about-page {
+  padding: 72px 0 8px;
+}
+
+.about-page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 56px;
+}
+
+.about-avatar.about-page-avatar {
+  width: clamp(220px, 24vw, 340px);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: end;
+  /* a light rim: a thin gap in the page colour, then a soft ring in the accent */
+  border: 0;
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 0 8px color-mix(in srgb, var(--accent) 30%, var(--line)),
+    0 24px 48px -28px rgba(11, 18, 32, 0.35);
+}
+
+.about-page-text {
+  max-width: 78ch;
+}
+
+.about-page-title {
+  margin-top: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.625rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.about-page .modal-tagline {
+  font-size: var(--fs-body);
+}
+
+.about-page .about-bio {
+  margin-top: 20px;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+}
+
+@media (max-width: 700px) {
+  .about-page-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  /* on phones the photo leads, above the text */
+  .about-avatar.about-page-avatar {
+    order: -1;
+    width: 180px;
+    justify-self: start;
+  }
+}
+
+/* the hero's buttons side by side: to the work, and to the philosophy on the About page */
+.hero-cues {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 16px;
+  margin-top: 44px;
+}
+
+.hero-sub .hero-cues .hero-cue {
+  margin-top: 0;
+  padding: 12px 22px;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--accent-bright);
+  border-color: transparent;
+  border-radius: 8px;
+}
+
+.hero-sub .hero-cues .hero-cue:hover {
+  background: #7fe0c9;
+}
+
+.hero-cues .hero-cue-arrow {
+  width: auto;
+  height: auto;
+  background: none;
+}
+
 .resume-head {
   display: flex;
   flex-wrap: wrap;
@@ -6755,6 +8643,56 @@ ul.modal-chips li + li {
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/* ---------- Credentials ---------- */
+
+/* a short section under the hero: its heading, then the names side by side on a panel with a hairline
+   between each */
+.credentials {
+  padding: 72px 0 0;
+}
+
+.credentials + .explorer {
+  padding-top: 72px;
+}
+
+.credentials .credentials-list {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 26px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.credentials-list li {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  padding: 2px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-2);
+}
+
+.credentials-list li + li {
+  border-left: 1px solid var(--line-strong);
+}
+
+@media (max-width: 860px) {
+  .credentials .credentials-list {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .credentials-list li + li {
+    border-left: 0;
   }
 }
 
@@ -7110,7 +9048,7 @@ ul.modal-chips li + li {
   }
   .nav-links .nav-link {
     padding: 13px 8px;
-    font-size: 16px;
+    font-size: 17px;
     text-align: left;
     color: var(--on-navy);
     border-bottom: 1px solid var(--navy-line);
@@ -7146,6 +9084,7 @@ ul.modal-chips li + li {
     max-width: min(280px, 80vw);
   }
   .project-tabs {
+    flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -7245,5 +9184,157 @@ ul.modal-chips li + li {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  /* the menu has the same link, so the bar keeps room for the name */
+  .header-nav > .btn-primary {
+    display: none;
+  }
+
+  .nav-links .nav-contact {
+    display: block;
+    color: var(--accent-bright);
+  }
+}
+
+@media (max-width: 640px) {
+  /* hero: tighter around its line, the skills in two columns, the buttons full width */
+  .hero {
+    padding: 44px 0 48px;
+  }
+
+  .hero-sub {
+    margin-top: 36px;
+    padding-top: 28px;
+  }
+
+  .hero-tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .hero-tags li:not(:last-child)::after {
+    content: none;
+  }
+
+  .hero-cues {
+    flex-direction: column;
+    margin-top: 32px;
+  }
+
+  .hero-sub .hero-cues .hero-cue {
+    justify-content: center;
+    width: 100%;
+    padding: 14px 22px;
+  }
+
+  /* education: a left-aligned list */
+  .credentials {
+    padding-top: 48px;
+  }
+
+  .credentials + .explorer {
+    padding-top: 48px;
+  }
+
+  .credentials .credentials-list {
+    gap: 0;
+    padding: 6px 18px;
+  }
+
+  .credentials-list li {
+    place-items: center start;
+    padding: 13px 0;
+    text-align: left;
+  }
+
+  .credentials-list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  /* projects: no panel around the cards, so they get the screen's width */
+  .explorer .explorer-card,
+  .explorer .explorer-card .explorer-main {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .explorer .explorer-card .explorer-main {
+    gap: 28px;
+    padding: 0;
+  }
+
+  .work-grid > li.is-featured {
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+
+  /* case studies: full screen */
+  .modal-backdrop:has(.case-head) {
+    padding: 0;
+  }
+
+  .modal:has(.case-head) {
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    padding: 24px 12px;
+    border-radius: 0;
+  }
+
+  .case-head ~ .project-tabs,
+  .case-head ~ .project-sections {
+    margin-right: 6px;
+    margin-left: 6px;
+  }
+
+  /* the tabs, faded at the right edge to show there are more */
+  .case-head ~ .project-tabs {
+    flex-wrap: nowrap;
+    margin-top: 40px;
+    padding-right: 36px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
+
+  .project-tab {
+    flex: none;
+  }
+
+  /* the facts in two columns, with the skills across both */
+  .case-head .case-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .case-head .case-facts > div {
+    padding: 0;
+    border-left: 0;
+  }
+
+  .case-head .case-facts > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* rounds and levels: thin frames, so the flowcharts and sketches get the width */
+  .wf-round {
+    padding: 12px 10px;
+  }
+
+  .user-flow-box {
+    padding: 8px;
   }
 }

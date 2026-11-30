@@ -1,44 +1,65 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-const FILE = { name: 'customers_request.xlsx', size: '2.4 KB' };
-const ENTRIES = ['A-10427', 'A-10583'];
+const FILE = { name: 'data_request.xlsx', size: '2.4 KB' };
+const ENTRIES = ['A-10427', 'A-10431', 'A-10583', 'A-10602', 'A-10618'];
+const TOTAL = ENTRIES.length; // how many analyses each request runs, typed or from the file
+const TEXT_FAILED = ENTRIES[2]; // the entry that can't be run, when typed
+const FILE_FAILED = 'A-10311'; // and the one in the uploaded file
 
 // The playing demo: a bulk request by file, then a small one typed in. Each step holds for `ms`;
 // `cursor` names the element the pointer moves to, `click` presses it, and `t` is the running time
-// in seconds shown in the window's bar.
+// in seconds shown in the window's bar. `failed` is an entry that couldn't be run, named in
+// red, and `complete` is how many analyses have finished.
 const PLAY = [
   { ms: 1400, mode: 'file', status: 'idle', cursor: 'input', t: 0 },
   { ms: 700, mode: 'file', status: 'idle', cursor: 'input', click: true, t: 3 },
   { ms: 1500, mode: 'file', status: 'ready', cursor: 'submit', t: 6 },
-  { ms: 2000, mode: 'file', status: 'processing', cursor: 'submit', click: true, t: 8 },
-  { ms: 2800, mode: 'file', status: 'done', cursor: 'download', t: 34 },
+  { ms: 1300, mode: 'file', status: 'processing', complete: 1, cursor: 'submit', click: true, t: 8 },
+  { ms: 1100, mode: 'file', status: 'processing', complete: 2, cursor: 'submit', t: 15 },
+  { ms: 1900, mode: 'file', status: 'processing', complete: 2, failed: FILE_FAILED, cursor: 'submit', t: 21 },
+  { ms: 1100, mode: 'file', status: 'processing', complete: 3, failed: FILE_FAILED, cursor: 'submit', t: 28 },
+  { ms: 2800, mode: 'file', status: 'done', complete: 4, failed: FILE_FAILED, cursor: 'download', t: 34 },
   { ms: 1400, mode: 'text', status: 'idle', cursor: 'tab-text', click: true, t: 0 },
-  { ms: 900, mode: 'text', status: 'ready', typed: 1, cursor: 'input', t: 4 },
-  { ms: 1300, mode: 'text', status: 'ready', typed: 2, cursor: 'submit', t: 9 },
-  { ms: 2000, mode: 'text', status: 'processing', typed: 2, cursor: 'submit', click: true, t: 11 },
-  { ms: 3200, mode: 'text', status: 'done', typed: 2, cursor: 'download', t: 29 },
+  { ms: 700, mode: 'text', status: 'ready', typed: 1, cursor: 'input', t: 2 },
+  { ms: 700, mode: 'text', status: 'ready', typed: 3, cursor: 'input', t: 5 },
+  { ms: 1300, mode: 'text', status: 'ready', typed: 5, cursor: 'submit', t: 9 },
+  { ms: 1300, mode: 'text', status: 'processing', typed: 5, complete: 1, cursor: 'submit', click: true, t: 11 },
+  { ms: 1100, mode: 'text', status: 'processing', typed: 5, complete: 2, cursor: 'submit', t: 15 },
+  { ms: 1900, mode: 'text', status: 'processing', typed: 5, complete: 2, failed: TEXT_FAILED, cursor: 'submit', t: 19 },
+  { ms: 1100, mode: 'text', status: 'processing', typed: 5, complete: 3, failed: TEXT_FAILED, cursor: 'submit', t: 24 },
+  { ms: 3200, mode: 'text', status: 'done', typed: 5, complete: 4, failed: TEXT_FAILED, cursor: 'download', t: 29 },
 ];
-const STILL = PLAY[4]; // shown instead of the animation to visitors who prefer reduced motion
+const STILL = PLAY.find((s) => s.status === 'done'); // shown instead of the animation to visitors who prefer reduced motion
 
-// Where an element sits inside a container, in px.
+// Where an element sits inside a container, in the container's own (unscaled) px, so it still holds
+// when the demo is shrunk with a transform, as on a Projects card.
 function place(el, box) {
   if (!el || !box) return null;
   const r = el.getBoundingClientRect();
   const b = box.getBoundingClientRect();
-  return { left: r.left - b.left, top: r.top - b.top, width: r.width, height: r.height, boxWidth: b.width, boxHeight: b.height };
+  const s = box.offsetWidth ? b.width / box.offsetWidth : 1;
+  return {
+    left: (r.left - b.left) / s,
+    top: (r.top - b.top) / s,
+    width: r.width / s,
+    height: r.height / s,
+    boxWidth: b.width / s,
+    boxHeight: b.height / s,
+  };
 }
 
 // A mock of the self-service tool. With `annotations` it holds still beside a numbered list of notes
 // (`title`, `text`, and a `source` such as a design decision or a usability-testing round): choosing
 // one, in the list or by its marker on the screen, outlines its element and opens it in the list;
-// a note's `screen` changes what the tool shows. Without them it plays through a file upload and a
+// a note's `screen` changes what the tool shows and `open` makes it the one open to start. Without them it plays through a file upload and a
 // typed request on a loop.
-export default function ToolDemo({ demo }) {
+// `paused` holds it on its first frame (as on a Projects card, until Preview is pressed).
+export default function ToolDemo({ demo, paused = false }) {
   const annotated = Boolean(demo.annotations);
   const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => Math.max(0, (demo.annotations ?? []).findIndex((a) => a.open)));
   const [layout, setLayout] = useState({ cursor: null, markers: [] });
   const [resized, setResized] = useState(0);
   const figureRef = useRef(null);
@@ -55,10 +76,10 @@ export default function ToolDemo({ demo }) {
   }, [annotated]);
 
   useEffect(() => {
-    if (annotated || !started || reducedMotion) return undefined;
+    if (annotated || !started || reducedMotion || paused) return undefined;
     const timer = setTimeout(() => setStep((s) => (s + 1) % PLAY.length), PLAY[step].ms);
     return () => clearTimeout(timer);
-  }, [annotated, started, reducedMotion, step]);
+  }, [annotated, started, reducedMotion, paused, step]);
 
   useEffect(() => {
     const onResize = () => setResized((n) => n + 1);
@@ -168,13 +189,18 @@ export default function ToolDemo({ demo }) {
                 {mode === 'text' && (
                   <div className={`tool-entry ${typed.length ? 'has-text' : ''}`} {...spot('input')}>
                     {typed.length ? typed.map((line) => <span key={line}>{line}</span>) : <span className="tool-entry-hint">e.g. A-10427</span>}
-                    {!annotated && status === 'ready' && step < 8 && <span className="tool-caret" />}
+                    {!annotated && status === 'ready' && <span className="tool-caret" />}
                   </div>
+                )}
+
+                {/* an entry that failed, named just above the button */}
+                {screen.failed && (
+                  <span className="tool-failed" {...spot('failed')}>{screen.failed} request failed. Identifier does not exist</span>
                 )}
 
                 {status === 'done' ? (
                   <div className="tool-actions">
-                    <span className="tool-btn is-done" {...spot('submit')}>✓ Task complete</span>
+                    <span className="tool-btn is-done" {...spot('submit')}>✓ {screen.complete} of {TOTAL} analyses complete</span>
                     <span className="tool-btn is-download" {...spot('download')}>
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" /></svg>
                       Download results
@@ -186,7 +212,7 @@ export default function ToolDemo({ demo }) {
                       {status === 'processing' ? (
                         <>
                           <span className="tool-spinner" />
-                          Processing…
+                          {screen.complete} of {TOTAL} analyses complete
                         </>
                       ) : (
                         'Submit'

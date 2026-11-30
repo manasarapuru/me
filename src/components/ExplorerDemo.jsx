@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 // `demo` has the tool's `title`, the `gene` typed, the `analyses` offered (the first is chosen),
 // the `dataset` and `option` picked, a `chart` (title, legend, bar heights), a `table` (title,
 // columns, rows), a `caption` and a `note` (a disclaimer shown beneath).
-export default function ExplorerDemo({ demo }) {
+// `paused` holds it on its first frame (as on a Projects card, until Preview is pressed).
+export default function ExplorerDemo({ demo, paused = false }) {
   const { title, gene, analyses, dataset, option, chart, table, caption, note } = demo;
 
   // The steps, in order, with how long each one lasts before the next.
@@ -33,7 +34,7 @@ export default function ExplorerDemo({ demo }) {
   }, []);
 
   useEffect(() => {
-    if (!started) return undefined;
+    if (!started || paused) return undefined;
     if (reducedMotion) {
       setStep(RESULTS);
       return undefined;
@@ -41,7 +42,7 @@ export default function ExplorerDemo({ demo }) {
     if (step >= RESULTS) return undefined;
     const timer = setTimeout(() => setStep(step + 1), wait(step));
     return () => clearTimeout(timer);
-  }, [started, step, run, reducedMotion]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [started, paused, step, run, reducedMotion]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const replay = () => {
     setStep(0);

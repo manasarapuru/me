@@ -10,9 +10,11 @@ export const profile = {
   // Hero statement: the first entry is the headline; each of the rest is a smaller line beneath it.
   // The headline also plays word by word in the intro. Phrases in **double asterisks** are highlighted.
   statement: [
-    'I **design** and **develop** software that finds the **balance** between **technical depth** and users’ **mental models**.',
-    'In the context of disease research, bioinformatics, natural history collections and molecular assay catalogs, I’ve designed and built tools that improve how researchers **access**, **navigate**, **understand** and **share** scientific data.',
+    '**Technology** × **Human Cognition**',
   ],
+  // The line directly under the hero's headline, saying what the work is.
+  // Phrases in **double asterisks** are highlighted.
+  lede: 'I design and develop software that turns complex data and workflows into tools that fit how people think and work. In the context of **disease research data**, **natural history museum collections** and **R&D product catalogs**, I’ve owned or contributed to tools that focus on making information easier to find, explore and act on.',
   // The row of pills under the hero's supporting line.
   heroTags: ['Product Ownership', 'UX Design', 'Full-Stack Engineering', 'Data Visualization', 'Information Architecture', 'Accessibility'],
   // The About popup's timeline, oldest first. Most entries are chapters of work: things that ran at
@@ -20,12 +22,12 @@ export const profile = {
   // still under way; `summary` is an optional line under the chapter's name.
   // Within a chapter's `roles`, an entry with a `mark` is one of the smaller things that happened
   // along the way (a degree, a certificate, a membership). It shows as a small dot between the
-  // roles, at the point it happened, and opens to show its details.
+  // roles, at the point it happened and opens to show its details.
   timeline: [
     {
       period: '2016 – 2020',
       label: 'Analyzing biological data',
-      summary: 'Investigating scientific questions, and learning how to apply biology.',
+      summary: 'Investigating scientific questions and learning how to apply biology.',
       color: '#BE185D',
       roles: [
         { mark: 'Education', name: 'B.S. Microbiology, Chemistry Minor', org: 'San Jose State University', dates: 'Aug 2016 – Dec 2020' },
@@ -88,13 +90,13 @@ export const profile = {
           detail: 'Scientific Computing Department',
           dates: 'Aug 2026 – Present',
         },
-        { mark: 'Certificate', name: 'AWS Cloud Practitioner', org: 'Amazon Web Services', dates: 'Expected Oct 2026' },
+        { mark: 'Certificate', name: 'AWS Cloud Practitioner', org: 'Amazon Web Services', dates: 'Expected Dec 2026' },
       ],
     },
   ],
   // The About popup's introduction, above the timeline: one entry per paragraph.
   bio: [
-    'My experience developing scientific software spans academia, industry, and museum environments, each with its own goals, workflows and audiences. Through these experiences, I’ve developed an understanding of how a tool’s purpose, the environment it’s built for and the people it serves influence how software is approached and developed.',
+    'My experience developing scientific software spans academia, industry and museum environments, each with its own goals, workflows and audiences. Through these experiences, I’ve developed an understanding of how a tool’s purpose, the environment it’s built for and the people it serves influence how software is approached and developed.',
     'This perspective shapes how I think about translating scientific and technical capabilities into tools that are practical, accessible and fit for their intended use. I’m interested in bringing biology, software and design together to create more meaningful ways for people to interact with science.',
   ],
   facts: [
@@ -109,7 +111,85 @@ export const socials = [
   { id: 'spotify', label: 'Spotify', handle: '', url: '' }, // hidden until the podcast is released: fill in its `url`
 ];
 
-// The story carousel between the hero and the explorer: gap → barrier → my contribution → beyond software.
+// The Design philosophy section between the hero and the work. `pull` is set apart from the paragraphs, as the point they build to.
+export const philosophy = {
+  title: 'Bridging the gap between technological capability and human understanding',
+  intro: 'Powerful software tools are often out of reach for the people who need them, either because there’s no interface to access them through or because the interface doesn’t reflect how they think and work.',
+  pull: 'The result is a gap between what technology can do and what people can actually do with it.',
+  body: [
+    'The longer this gap persists, the longer people wait to access answers that technology can already provide. Bridging it takes more than code; it takes communication. Software needs to reflect how people think, work and make decisions while remaining feasible, scalable and maintainable behind the scenes. It must preserve the depth people rely on without overwhelming them with more than they need.',
+    'I work on both sides of this gap: understanding the technology well enough to develop what’s possible and understanding the people well enough to shape how they interact with it. With a background spanning biology, computer science, AI and human-computer interaction, I bring these perspectives together to find the right balance between technical capability and human understanding.',
+  ],
+};
+
+// The Design principles, after the philosophy: each with what it means and the considerations behind it.
+export const principles = [
+  {
+    id: 'access',
+    title: 'Expand access',
+    text: 'Make information, resources and technological capabilities accessible beyond the audiences traditionally equipped to work with them.',
+    considerations: ['Discoverability', 'Availability', 'Self-service', 'Accessibility', 'Audience needs'],
+  },
+  {
+    id: 'understanding',
+    title: 'Organize for understanding',
+    text: 'Structure information in ways that help people recognize relationships, make sense of complexity and find what matters to them.',
+    considerations: ['Information architecture', 'Hierarchy', 'Context', 'Relationships', 'Findability'],
+  },
+  {
+    id: 'mental-models',
+    title: 'Design around mental models',
+    text: 'Align interactions and representations with how people conceptualize information, understand systems and approach their work.',
+    considerations: ['Mental models', 'Cognitive load', 'Interaction patterns', 'Navigation', 'Feedback'],
+  },
+  {
+    id: 'depth',
+    title: 'Preserve depth',
+    text: 'Make information easier to work with without removing the nuance, context, or technical depth that makes it valuable.',
+    considerations: ['Accuracy', 'Transparency', 'Detail', 'Flexibility', 'Progressive disclosure'],
+  },
+  {
+    id: 'lasts',
+    title: 'Build for what lasts',
+    text: 'Design solutions that are feasible to build, scale with growing needs and stay maintainable long after launch.',
+    considerations: ['Technical constraints', 'Scalability', 'Modularity', 'Maintainability', 'Trade-offs'],
+  },
+];
+
+// How every project runs, under the Projects heading.
+export const methodLine =
+  'Each project starts with understanding people and what gets in their way, then moves through design, testing and refinement.';
+
+// The design methodology in full (not shown now; `methodLine` stands in for it). `detail` has the full wording of
+// each stage. The first stage's full title is “Understand the resource and its audience”.
+export const methodology = [
+  {
+    id: 'understand',
+    title: 'Understand',
+    text: 'The resource, its audience and what gets in the way.',
+    detail: 'Understand the information, underlying technology, existing workflows, intended audiences and barriers to access or use.',
+  },
+  {
+    id: 'disconnect',
+    title: 'Identify the disconnect',
+    text: 'Where it falls short of how people need to use it.',
+    detail: 'Determine where the resource, its organization, or its interface falls short of how the intended audience needs to access and understand it.',
+  },
+  {
+    id: 'structure',
+    title: 'Structure and design',
+    text: 'Tools and information that bridge the gap.',
+    detail: 'Develop or restructure tools, information architecture and interactions to bridge those gaps while preserving technical functionality and context.',
+  },
+  {
+    id: 'evaluate',
+    title: 'Evaluate and refine',
+    text: 'Feedback, observation and iteration.',
+    detail: 'Gather feedback, observe how people interact with the solution, identify friction and iterate on the experience.',
+  },
+];
+
+// The story carousel between the hero and the explorer (no longer shown; replaced by the Design philosophy section): gap → barrier → my contribution → beyond software.
 // `pose` sets what the guide avatar holds: question | scale | bulb | orbit | wave, or `typing` for her at her laptop.
 // `caption` is what the guide "says" while that slide is showing.
 // Slides marked `hidden: true` are kept here but left off the site.
@@ -131,7 +211,7 @@ const allStory = [
     caption: 'Closing it isn’t simple.',
     title: 'Good communication takes balance.',
     body: [
-      'The longer this gap persists, the longer people wait to access answers that technology can already provide. Closing it takes more than code; it takes communication. Software needs to reflect how people think, work, and make decisions, while remaining feasible, scalable, and maintainable behind the scenes. It must preserve the depth people rely on without overwhelming them with more than they need.',
+      'The longer this gap persists, the longer people wait to access answers that technology can already provide. Closing it takes more than code; it takes communication. Software needs to reflect how people think, work and make decisions, while remaining feasible, scalable and maintainable behind the scenes. It must preserve the depth people rely on without overwhelming them with more than they need.',
     ],
   },
   {
@@ -162,6 +242,15 @@ const allStory = [
 export const story = allStory.filter((slide) => !slide.hidden);
 
 // The design challenges the projects address, in the order the Projects section numbers them.
+// The credentials in the band between the hero and the projects.
+export const credentials = [
+  'M.S. Bioinformatics',
+  'UX Design Professional Certificate',
+  'Full Stack Software Developer Specialization',
+  'AI in Pharma & Biotech Certification',
+  'AWS Cloud Practitioner Certification (expected)',
+];
+
 // Each project names one of these in its `theme`, or several as an array.
 // `question` is what the challenge's card in the Projects section asks.
 export const themes = [
@@ -170,13 +259,16 @@ export const themes = [
   { id: 'navigation', label: 'Navigation', question: 'Can people find their way through interfaces and workflows?', line: 'Designing cleaner paths that align with people’s mental models.', color: '#B45309' },
 ]
 
-// "Short on time? Start here": projects to point a hurried visitor to, and what each one shows.
+// "Short on time? Start here": projects to point a hurried visitor to and what each one shows.
 // Set `showStartHere` to true to put the strip back under the Projects cards.
 export const showStartHere = false;
 export const featuredProjects = [
   { id: 'ucsc', why: 'for UX research, interface design and a tested working prototype.' },
   { id: 'data-access', why: 'for end-to-end product ownership and measurable impact.' },
 ];
+
+// Projects to show right after the featured one, in this order; the rest follow by design challenge.
+export const showFirst = ['ucsc', 'alzheimers', 'academy-volunteer'];
 
 // How far a piece of work got; each project names one in its `status`, or leaves it out where it doesn't apply.
 export const statuses = [
@@ -274,7 +366,7 @@ export const skills = [
     name: 'Domain science',
     color: '#0E7490',
     summary:
-      'Hands-on lab experience in molecular diagnostics, neurodegeneration and microbiology. I can read the protocol, talk to the bench scientist, and know which number actually matters.',
+      'Hands-on lab experience in molecular diagnostics, neurodegeneration and microbiology. I can read the protocol, talk to the bench scientist and know which number actually matters.',
     tools: ['Assay development', 'CRISPR screens', 'qPCR & NGS', 'Plate-based assays'],
   },
   {
@@ -337,7 +429,7 @@ export const skills = [
     name: 'Product & UX',
     color: '#0F172A',
     summary:
-      'User research with scientists, fast prototypes, and interfaces that turn a complex workflow into an obvious one.',
+      'User research with scientists, fast prototypes and interfaces that turn a complex workflow into an obvious one.',
     tools: ['User interviews', 'Prototyping', 'Figma', 'Information architecture'],
   },
 ];
@@ -362,8 +454,8 @@ export const skills = [
 //   `companion` (a looping scene of the poster's QR code opening the companion on a phone),
 //   `jargon` (a looping scene of a concept being explained to a general audience in technical terms),
 //   `videos` (a carousel of videos from src/media: file, title and optionally text),
-//   `stages` (numbered steps; each has a `title`, the same content fields as a section, and optionally
-//   `practices`, of which only the disciplines are shown, and `personas`).
+//   `stages` (numbered steps; each has a `title`, the same content fields as a section and optionally
+//   `practices`, of which only the disciplines are shown and `personas`).
 // `callout: true` sets a section apart.
 // Entries marked `hidden: true` are kept here but left off the site.
 // The original request workflow for the data-access case study, as a timeline across the two teams.
@@ -398,6 +490,9 @@ const requestWorkflow = {
 const allProjects = [
   {
     id: 'data-access',
+    featured: true, // pinned: a full-width card at the top of the Projects grid
+    principles: ['access', 'lasts'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'owned', // shown on its Projects card: owned | contributed
     short: 'Self-service tool', // its name on the Projects cards
     place: 'Thermo Fisher Scientific',
     domain: 'Bioinformatics',
@@ -405,8 +500,12 @@ const allProjects = [
     status: 'delivered',
     theme: 'access',
     kind: 'Project',
-    title: 'Replacing Multi-Team Handoffs with a Self-Service Tool',
+    title: 'No More Back-and-Forth',
+    subtitle: 'Replacing a multi-team workflow with a self-service tool to improve efficiency and access', // under the title, on its card and in its case study
+    coverDemo: 'tool', // plays this case study's `tool` demo on its Projects card
     tagline: 'Put a specialist-only workflow directly in users’ hands through a self-serve tool.',
+    // what sets this case study apart, shown in its header: the angle and what it shows
+    angle: { focus: 'Removing a dependency between two teams', shows: 'End-to-end ownership, product thinking and measurable impact' },
     skills: ['Bioinformatics', 'SQL', 'Linux', 'Python', 'Streamlit', 'FastAPI', 'Flow diagram', 'Interviews'],
     stat: { from: 'Up to 2 days', to: 'Under 1 minute', label: 'Turnaround for a data request' },
     // the case study's quick-glance summary, shown in place of the before → after figures; **bold** is emphasized
@@ -435,7 +534,7 @@ const allProjects = [
       },
       {
         heading: 'Role & approach',
-        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible, and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
+        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
         // a one-line diagram: every stage under one person, with design, development and testing drawn as a cycle
         flow: {
           owner: 'One person throughout: product owner · designer · developer',
@@ -449,7 +548,10 @@ const allProjects = [
       },
       {
         heading: 'Product',
-        text: 'I developed a self-service application that made bioinformatics analysis more accessible to the people who needed its outputs. Rather than requiring internal teams to depend on bioinformatics specialists, I translated the underlying workflow into an interface that allowed them to access analytical outputs independently.',
+        text: [
+          'I developed a self-service application that made bioinformatics analysis more accessible to the people who needed its outputs. Rather than requiring internal teams to depend on bioinformatics specialists, I translated the underlying workflow into an interface that allowed them to access analytical outputs independently.',
+          'Testing with potential users and the bioinformatics team shaped how it handles failure: if one identifier fails, the tool says why and keeps running the rest.',
+        ],
         // plays out in the popup: a bulk request by file, then a small one typed in
         tool: {
           url: 'datatool.internal',
@@ -460,19 +562,20 @@ const allProjects = [
         heading: 'Stakeholder feedback',
         text: 'Feedback was gathered across the groups involved in or affected by the project.',
         table: [
-          { label: 'Internal manufacturing team', value: 'Increased efficiency, useful, tailored to their needs, and easy to learn' },
+          { label: 'Internal manufacturing team', value: 'Increased efficiency, useful, tailored to their needs and easy to learn' },
           { label: 'Bioinformatics', value: 'Streamlined their work and addressed a necessary workflow' },
-          { label: 'Subject matter experts', value: 'Useful and incorporated their considerations' },
-          { label: 'PM, R&D & stakeholders', value: 'Met business requirements, added operational value, and had potential beyond the original scope' },
+          { label: 'Subject matter experts', value: 'Useful and incorporated their considerations, keeping the work compliant with their standards' },
+          { label: 'PM, R&D & stakeholders', value: 'Met business requirements, added operational value and had potential beyond the original scope' },
         ],
-        after: 'The broader stakeholder feedback also surfaced potential use for other internal workflows, suggesting that the intervention could function as more than a solution to a single request.',
+        after: 'The broader stakeholder feedback also surfaced potential use for other internal workflows, suggesting the tool could serve functions broader than the one it was built for.',
         // the before and after, on time and on who has to be involved
         compare: {
           before: 'Before',
           after: 'With the tool',
           rows: [
-            { label: 'Time', before: 'Up to 2 days', after: 'Under 1 minute' },
-            { label: 'Teams', before: 'Requester + bioinformatics', after: 'Requester only' },
+            { label: 'Turnaround', before: 'Up to 2 days', after: 'Under 1 minute' },
+            { label: 'Time per identifier', before: '30 minutes', after: 'Under 10 seconds' },
+            { label: 'Teams', before: 'Manufacturing team + bioinformatics team', after: 'Manufacturing team only' },
             { label: 'Handoffs', before: 'At least two', after: 'None' },
           ],
         },
@@ -482,14 +585,14 @@ const allProjects = [
         stages: [
           {
             title: 'Understand the existing system',
-            text: 'Before any interviews, the original request workflow was charted end to end: which team did what, in what order, and within what deadline. This outline served as a point of reference and a map to add observations to during interviews with the bioinformatics and manufacturing teams.',
+            text: 'Before any interviews, the original request workflow was charted end to end: which team did what, in what order and within what deadline. This outline served as a point of reference and a map to add observations to during interviews with the bioinformatics and manufacturing teams.',
             // the request workflow as first charted: the steps and deadlines only
             workflow: { ...requestWorkflow, outline: true, caption: 'The request workflow as first charted, before the interviews.' },
             practices: [
-              { name: 'Current-state workflow / flowchart', discipline: 'UX / Engineering', helps: 'Where information, decisions, and handoffs occur' },
+              { name: 'Current-state workflow / flowchart', discipline: 'UX / Engineering', helps: 'Where information, decisions and handoffs occur' },
               { name: 'Data-flow diagram', discipline: 'Engineering / Bioinformatics', helps: 'How data moves technically through the system' },
               { name: 'Workflow observation / contextual inquiry', discipline: 'UX / Science', helps: 'How the work actually happens versus how people describe it' },
-              { name: 'Scientific workflow analysis', discipline: 'Bioinformatics / Science', helps: 'What transformations, assumptions, and validation steps are required' },
+              { name: 'Scientific workflow analysis', discipline: 'Bioinformatics / Science', helps: 'What transformations, assumptions and validation steps are required' },
             ],
           },
           {
@@ -497,12 +600,12 @@ const allProjects = [
             text: 'Interviews with people on both sides of the request mapped who owned, used and supported the workflow. Two personas captured how differently each team experienced the same handoff.',
             practices: [
               { name: 'Stakeholder interviews / conversations', discipline: 'UX / Product', helps: 'Who is affected, what they need, what constraints exist' },
-              { name: 'Personas / user profiles', discipline: 'UX', helps: 'Different needs, goals, expertise, and mental models' },
+              { name: 'Personas / user profiles', discipline: 'UX', helps: 'Different needs, goals, expertise and mental models' },
               { name: 'Stakeholder mapping', discipline: 'Product / UX', helps: 'Who owns, uses, supports, or is affected by the workflow' },
             ],
             personasNote: 'Their goals and pain points with the request workflow before the tool.',
             // shown after the personas: the same workflow, filled in from the interviews
-            mappedNote: 'The interviews then filled in the outline: what each step actually involved, how long it took, and where it held the work up.',
+            mappedNote: 'The interviews then filled in the outline: what each step actually involved, how long it took and where it held the work up.',
             mappedWorkflow: requestWorkflow,
             personas: [
               {
@@ -510,13 +613,14 @@ const allProjects = [
                 role: 'The Requester',
                 team: 'Internal manufacturing team',
                 color: '#1D4ED8',
+                look: { skin: '#f8dcc8', hair: '#b5542a', style: 'bun', earrings: true }, // drawn portrait on the persona card
                 goals: [
                   'Get data in time to keep production moving',
                   'Work without depending on another team',
                   'Trust that the data is accurate and current',
                 ],
                 pains: [
-                  'Waits 1–3 days for each request',
+                  'Waits up to 2 days for each request',
                   'Re-explains the context every time',
                   'Gets the wrong data when a request is misread',
                 ],
@@ -526,6 +630,7 @@ const allProjects = [
                 role: 'The Responder',
                 team: 'Bioinformatics team',
                 color: '#6D28D9',
+                look: { skin: '#4a2c1a', hair: '#1a1410', style: 'short' },
                 goals: [
                   'Protect time for high-value scientific work',
                   'Cut repetitive manual data pulls',
@@ -544,13 +649,13 @@ const allProjects = [
               'The bottlenecks shared one root cause: every request involved two teams, because the team that needed the information didn’t have the access to get it themselves.',
               'So the thought became: what if they did? Not access to everything, only to the parts they were allowed to use, with the rest of the workflow kept under the hood and abstracted away from them. That became the proposal for a self-service tool.',
             ],
-            // each bottleneck, numbered and titled as in the diagram above, and how the tool answers it
+            // each bottleneck, numbered and titled as in the diagram above and how the tool answers it
             fixes: [
               { title: 'Waiting on another team', fix: 'No more queue: the manufacturing team runs a request when they need it.' },
               { title: 'Manual work that scales', fix: 'The database lookups and analyses run automatically, removing hours of hand work for every entry.' },
               { title: 'Changes restart the cycle', fix: 'A changed request is simply run again in under a minute, with no trip back to another team.' },
             ],
-            after: 'The trade-off was that the bioinformatics team would need to help maintain the tool. That was a fair exchange, because maintenance scales in a way requests never did: a fix made once carries through to every request after it, where before the same work was repeated each time, and keeping the tool running takes far less time than running the requests themselves.',
+            after: 'The trade-off was that the bioinformatics team would need to help maintain the tool. That was a fair exchange, because maintenance scales in a way requests never did: a fix made once carries through to every request after it, where before the same work was repeated each time. Keeping the tool running also takes far less time than running the requests themselves.',
             practices: [
               { name: 'Problem framing', discipline: 'Product / UX', helps: 'What problem are you actually solving?' },
               { name: 'Jobs-to-be-done / user goals', discipline: 'Product / UX', helps: 'What is the user ultimately trying to accomplish?' },
@@ -560,7 +665,7 @@ const allProjects = [
           },
         ],
       },
-      { group: 'Design / Development' },
+      { group: 'Goals' },
       {
         stages: [
           {
@@ -570,116 +675,73 @@ const allProjects = [
           {
             title: 'Design goals',
             list: [
-              'Enable a non-bioinformatics team to generate the data independently',
+              'Let a non-bioinformatics team get the data on their own',
               'Reduce handoffs between teams',
-              'Translate the existing technical workflow into terms users already understand',
-              'Preserve the accuracy and reliability of the underlying analysis',
-              'Create a workflow that could adapt to related internal use cases',
-              'Include tutorials so new users can learn the tool on their own',
-              'Give users a clear way to reach someone for help when something doesn’t look right',
+              'Use terms users already understand',
+              'Make the tool easy to learn and help easy to reach',
             ],
           },
           {
             title: 'Technical goals',
             // TODO confirm: drafted from the case study's own reasoning; adjust to what the build actually aimed for
             list: [
-              'Keep the bioinformatics pipeline behind the interface, exposing only the inputs users are allowed to set',
-              'Test use cases and edge cases prior to rollout',
-              'Return results for a full request in a downloadable format',
-              'Develop in modular pieces, so bugs and changes stay contained to a single piece of functionality',
-              'Architect the backend so maintenance stays lightweight, without adding extra burden for the bioinformatics team or myself',
-              'Build on a stack that complies with the organization’s technical constraints',
+              'Keep the pipeline behind the interface and its results accurate',
+              'Build in modular pieces, so changes stay contained and maintenance stays light',
+              'Test use cases and edge cases before rollout',
+              'Fit the organization’s technical constraints',
             ],
           },
         ],
       },
-      // the work on each side, as collapsible groups: closed until opened
+      { group: 'Front End' },
       {
-        expand: 'Frontend',
-        summary: 'The interface users see, built in parallel with the backend',
         stages: [
           {
-            title: 'User flow',
-            text: 'With the tool, a request starts and ends with the manufacturing team. They bring identifiers for one or more requests and leave with the outputs, while the processing in between is handled by the system rather than another team. The first version only took identifiers typed in; uploading a file for bulk requests was added in the second.',
-            // input → processing → output, with the manufacturing team at both ends, in two iterations
-            io: [
+            title: 'User flow & wireframes',
+            text: 'With the tool, a request starts and ends with the manufacturing team, with no other team in between. Round one set out the simplest path: type, submit and download. Round two kept that path and added three things.',
+            // the sketches for each round; the key's numbers match the ones drawn on them
+            wireframes: [
               {
-                label: 'Iteration 1',
-                stages: [
-                  {
-                    title: 'Input',
-                    who: 'Manufacturing',
-                    icon: 'upload',
-                    color: '#1D4ED8',
-                    steps: ['Type in identifiers', 'Submit the request'],
-                  },
-                  {
-                    title: 'Processing',
-                    who: 'System',
-                    icon: 'process',
-                    color: '#15803D',
-                    steps: [{ text: 'Nothing shown while the request runs', empty: true }],
-                  },
-                  {
-                    title: 'Output',
-                    who: 'Manufacturing',
-                    icon: 'download',
-                    color: '#1D4ED8',
-                    steps: ['Download the results'],
-                  },
+                label: 'Round 1',
+                userFlow: 'round1',
+                image: 'IMG_0532.jpg',
+                alt: 'Hand-drawn wireframe of two screens. The input page has the tool name, a help button, a box to type inputs and a Submit button. An arrow leads to the output page, with a Done message and a Download Results button.',
+                key: [
+                  { num: 1, title: 'Type inputs', text: 'Enter one or more identifiers in a single request.' },
+                  { num: 2, title: 'Submit', text: 'Runs the whole workflow with one click.' },
+                  { num: 3, title: 'Tutorial', text: 'The help button opens a short tutorial on using the tool.' },
+                  { num: 4, title: 'Done', text: 'Confirms the request is complete.' },
+                  { num: 5, title: 'Download results', text: 'Saves the results for the full request.' },
                 ],
               },
               {
-                label: 'Iteration 2',
-                // TODO replace: the same placeholder wireframe for now; swap in each iteration's own screens
-                wireframe: {
-                  file: 'wireframe-tool-screens.png',
-                  alt: 'Wireframes of the tool: an input page to upload a file and submit, a progress page showing it analyzing, an output page to download the results, and a tutorial opened from the help button.',
-                  caption: 'Wireframes of the tool’s screens',
-                },
-                note: 'Bulk requests can now come in as a file, a spinner shows the request is running, and users are told when results are ready.',
-                stages: [
-                  {
-                    title: 'Input',
-                    who: 'Manufacturing',
-                    icon: 'upload',
-                    color: '#1D4ED8',
-                    steps: [{ text: 'Add identifiers for one or more requests', options: ['Upload a file', 'Type a list'], added: true }, 'Submit the request'],
-                  },
-                  {
-                    title: 'Processing',
-                    who: 'System',
-                    icon: 'process',
-                    color: '#15803D',
-                    steps: [{ text: 'A processing spinner shows the request is running', added: true }],
-                  },
-                  {
-                    title: 'Output',
-                    who: 'Manufacturing',
-                    icon: 'download',
-                    color: '#1D4ED8',
-                    steps: [{ text: 'Results ready', added: true }, 'Download the results'],
-                  },
+                label: 'Round 2',
+                from: 'The first round was tested with both potential users and the bioinformatics team to get both perspectives. It showed three gaps. Bulk requests were slow to type in, nothing told users their request was running and there was no path for identifiers that failed.',
+                userFlow: 'round2',
+                image: 'IMG_0533.jpg',
+                alt: 'Hand-drawn wireframe of three screens. The input page now has an Upload File button as an alternative to typing. A new Processing screen with an hourglass follows, then the Done screen with Download Results.',
+                key: [
+                  { num: 6, title: 'Upload a file', text: 'A second way to add inputs, for bulk requests.' },
+                  { num: 7, title: 'Processing screen', text: 'Shows the request is running.' },
                 ],
               },
             ],
-            ioCaption: 'The flow with the tool: the manufacturing team at both ends, and no other team in between.',
           },
           {
-            title: 'Translate into experience',
-            text: 'The path a requester would take was designed and prototyped before any building began. Technical options were expressed in the team’s own language, and complexity stayed hidden until it was needed.',
+            title: 'Final mockup',
+            text: 'A mockup of the final design, with notes on the decisions behind it and what came from testing.',
             // the tool held still, with numbered notes on why each element is there.
             // `screen` sets what the tool shows; a note's own `screen` changes it while that note is open.
-            // `target` is one of: tabs, tab-text, limits, input, submit, download, help, contact.
+            // `target` is one of: tabs, tab-text, limits, input, submit, failed, download, help, contact.
             tool: {
               url: 'datatool.internal',
               screen: { mode: 'file', status: 'ready' },
               annotations: [
                 {
                   target: 'tabs',
-                  source: 'Design decision',
+                  source: 'From testing and feedback · Round 2',
                   title: 'Two ways in',
-                  text: 'Some requests cover many entries and some only a few. A spreadsheet handles bulk requests, and typing handles quick ones, so a small request never needs a file.',
+                  text: 'Some requests cover many entries and some only a few. A spreadsheet handles bulk requests and typing handles quick ones, so a small request never needs a file.',
                 },
                 {
                   target: 'limits',
@@ -691,15 +753,23 @@ const allProjects = [
                   target: 'input',
                   source: 'Design decision',
                   title: 'Checked before it runs',
-                  text: 'A file is checked as soon as it is added, and Submit stays unavailable until it passes. This answers a requester pain point: getting the wrong data back when a request is misread.',
+                  text: 'A file is checked as soon as it is added and Submit stays unavailable until it passes. This answers a requester pain point: getting the wrong data back when a request is misread.',
                 },
                 {
                   // TODO confirm: written from the example given; replace with what testing actually found
                   target: 'submit',
-                  screen: { status: 'processing' },
-                  source: 'From usability testing · Iteration 2',
+                  screen: { status: 'processing', complete: 1 },
+                  source: 'From testing and feedback · Round 2',
                   title: 'A visible processing state',
-                  text: 'Added after testers said they couldn’t tell whether their request had gone through.',
+                  text: 'Added after testers said they couldn’t tell whether their request had gone through. The count shows how far along it is.',
+                },
+                {
+                  target: 'failed',
+                  open: true, // the note open to start
+                  screen: { mode: 'text', status: 'processing', typed: 5, complete: 2, failed: 'A-10583' },
+                  source: 'From testing and feedback · Round 2',
+                  title: 'Failures named as they happen',
+                  text: 'An identifier that fails, whether typed or uploaded, is named in red above the button with the reason it failed. Users can still download the results that succeeded and try the failed one again.',
                 },
                 {
                   target: 'help',
@@ -725,68 +795,16 @@ const allProjects = [
           },
         ],
       },
+      { group: 'Backend' },
       {
-        expand: 'Backend',
-        summary: 'The pipeline behind it, built in parallel with the frontend',
         stages: [
           {
             title: 'Backend flow',
-            text: 'Behind the interface, the backend takes each request, runs the appropriate workflow for it and returns the results as a download. The second iteration added two checks before any analysis starts: confirming the input exists, or telling the user when it doesn’t, and confirming it maps to the correct workflow. If something still goes wrong, the task ends gracefully and the user sees an error message that explains what to do next.',
-            // input → processing → output on the backend, in two iterations
-            io: [
-              {
-                label: 'Iteration 1',
-                stages: [
-                  {
-                    title: 'Input',
-                    who: 'Backend',
-                    icon: 'upload',
-                    color: '#0E7490',
-                    steps: ['Take the input'],
-                  },
-                  {
-                    title: 'Processing',
-                    who: 'Backend',
-                    icon: 'process',
-                    color: '#15803D',
-                    steps: ['Run the appropriate workflow for the input', 'Format the results'],
-                  },
-                  {
-                    title: 'Output',
-                    who: 'Backend',
-                    icon: 'download',
-                    color: '#0E7490',
-                    steps: ['Make the results downloadable'],
-                  },
-                ],
-              },
-              {
-                label: 'Iteration 2',
-                note: 'Checks added before the analysis starts, and errors handled gracefully.',
-                stages: [
-                  {
-                    title: 'Input',
-                    who: 'Backend',
-                    icon: 'upload',
-                    color: '#0E7490',
-                    steps: ['Take the input', { text: 'Validate that the input exists, or inform the user', added: true }],
-                  },
-                  {
-                    title: 'Processing',
-                    who: 'Backend',
-                    icon: 'process',
-                    color: '#15803D',
-                    steps: [{ text: 'Validate that the input maps to the correct workflow before starting the analysis', added: true }, 'Run the appropriate workflow for the input', 'Format the results', { text: 'If an error occurs, end the current task gracefully', added: true }],
-                  },
-                  {
-                    title: 'Output',
-                    who: 'Backend',
-                    icon: 'download',
-                    color: '#0E7490',
-                    steps: ['Make the results downloadable', { text: 'If an error occurs, show an instructive error message', added: true }],
-                  },
-                ],
-              },
+            text: 'Behind the interface, the backend takes each request, runs the matching workflow and returns the results as a download. Level 1 shows that core path. Level 2 looks deeper at the same path, where each identifier is checked before it runs and failures are handled one at a time, so a failed identifier is reported with the reason while the rest of the request keeps going.',
+            // the same backend flow at two levels of depth (drawn in UserFlow.jsx)
+            wireframes: [
+              { label: 'Level 1', userFlow: 'backend1' },
+              { label: 'Level 2', userFlow: 'backend2', legend: 'Detail shown at this level' },
             ],
           },
           {
@@ -810,7 +828,7 @@ const allProjects = [
           },
           {
             title: 'Measure',
-            text: 'A before-and-after comparison of the workflow measured the change in turnaround, from up to 2 days to under a minute per request, and whether the team adopted the tool.',
+            text: 'A before-and-after comparison of the workflow measured whether the team adopted the tool and how much time it saved. Running each identifier went from 30 minutes to under 10 seconds and turnaround for a request went from up to 2 days to under a minute.',
             practices: [
               { name: 'Outcome measurement', discipline: 'Product / Science', helps: 'Did the intervention actually improve the workflow?' },
               { name: 'Adoption / usage', discipline: 'Product', helps: 'Did people actually use it?' },
@@ -827,15 +845,21 @@ const allProjects = [
   },
   {
     id: 'rag-metadata',
-    hidden: true, // off for now, while it's reworked
+    principles: ['access', 'understanding'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'owned', // shown on its Projects card: owned | contributed
+    coverDemo: 'chat', // its card shows the case study's chat, held after the first answer until Preview is pressed
+    hidden: true, // off for now
     short: 'RAG chatbot', // its name on the Projects cards
     place: 'Thermo Fisher Scientific',
     year: '2025',
     status: 'testing',
     theme: 'understanding',
     kind: 'Project',
-    title: 'Context-Aware RAG Chatbot',
+    title: 'Providing Context Through Conversation',
+    subtitle: 'Helping users make sense of raw datasets for their use cases', // under the title, on its card and in its case study
     tagline: 'Bringing context to raw datasets through conversation, so they can be understood and put to use',
+    // what sets this case study apart, shown in its header: the angle and what it shows
+    angle: { focus: 'Connecting relational data through conversation', shows: 'AI and LLM product design, retrieval (RAG) and conversational UX' },
     summary: 'A RAG-based chatbot that brings context to raw datasets, letting users explore and connect information across datasets in their own words instead of piecing together metadata and documentation by hand. In testing, it made datasets **easier to understand and use**.',
     skills: ['RAG', 'LLMs', 'Python', 'SQL', 'FastAPI', 'React.js', 'User feedback', 'Flow diagram'],
     details: [
@@ -871,21 +895,20 @@ const allProjects = [
       },
       {
         heading: 'Role & approach',
-        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible, and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
+        text: 'I owned the project end to end as its sole product owner, designer and developer. It started as research into what users would need to make sense of raw datasets, then into which backend resources and databases could supply it and how their data would need to be parsed and pieced together. That research shaped the architecture. Building, prototyping and testing then ran together, with the frontend and backend built in parallel, so each round of testing refined the next.',
         // a one-line diagram: every stage under one person, with design, development and testing drawn as a cycle
         flow: {
           owner: 'One person throughout: product owner · designer · developer',
           steps: [
-            'Interviews & requirements',
-            { loop: ['Design', 'Development', 'Testing'] },
-            'Rollout',
-            { name: 'Maintenance & improvement', ongoing: true },
+            'Exploring user needs',
+            'Evaluating backend resources',
+            { loop: ['Build', 'Prototype', 'Test & refine'] },
           ],
         },
       },
       {
         heading: 'Product',
-        text: 'I developed a RAG-based exploratory interface that combines conversational querying with other ways to navigate and investigate data. The system generates metadata and helps users connect related information across datasets, with interactions tailored to their specific use cases.',
+        text: 'I developed a full-stack application that takes advantage of conversational querying structure to navigate and investigate data. An LLM generates each answer from context retrieved from the underlying sources. The system also generates metadata and helps users connect related information across datasets, with interactions tailored to their specific use cases.',
         // plays out in the popup as a simulated conversation with the chatbot; answers are placeholders
         chat: {
           header: 'bot',
@@ -902,7 +925,6 @@ const allProjects = [
               text: 'Here is a plain-language description, generated from the dataset and its documentation.',
               card: ['Description', 'What each column means', 'How it was collected'],
               sources: ['Dataset', 'Documentation'],
-              verified: true,
             },
             { who: 'user', text: 'Is it related to a gene? A disease?' },
             {
@@ -910,7 +932,6 @@ const allProjects = [
               text: 'Yes. Both are named in the linked records.',
               card: ['Gene', 'Disease'],
               sources: ['Dataset', 'Linked records'],
-              verified: true,
             },
             { who: 'user', text: 'How has it been studied in the literature?' },
             {
@@ -918,7 +939,6 @@ const allProjects = [
               text: 'These are the most relevant published studies, with where each one connects to this dataset.',
               card: ['Study 1', 'Study 2', 'Study 3'],
               sources: ['Literature'],
-              verified: true,
             },
           ],
         },
@@ -926,8 +946,8 @@ const allProjects = [
       {
         heading: 'What testing showed',
         text: [
-          'The approach created a way for users to move beyond viewing datasets in isolation and explore how different sources of information relate.',
-          'By bringing contextual information and exploratory interactions into one place, the system reduced the need to piece together information from separate datasets and documentation. Combining metadata generation, conversational querying, and data exploration supported multiple ways for users to build context and investigate questions relevant to their needs.',
+          'The approach helped users view datasets in context of one another and draw connections across them.',
+          'By bringing contextual information and exploratory interactions into one place, the system reduced the need to piece together information from separate datasets and documentation. Combining metadata generation, conversational querying and data exploration supported multiple ways for users to build context and investigate questions relevant to their needs.',
         ],
       },
       { group: 'Requirement Gathering' },
@@ -936,17 +956,83 @@ const allProjects = [
           {
             title: 'Understand the existing system',
             text: [
-              'I examined the datasets, existing documentation, terminology, and metadata to understand what context existed and where the gaps were.',
-              'The data behind this project was relational. Its value lies in the connections between datasets, and connections are best understood by having them explained.',
+              'I examined the datasets, existing documentation, terminology and metadata to understand what context existed and where the gaps were.',
+              'The data behind this project was relational. Its value lies in the connections between datasets and connections are best understood by having them explained.',
             ],
+            // the research a user had to do by hand, before the tool
+            infoFlow: {
+              caption: 'To learn why a dataset entry mattered, a user had to research the answer themselves, across sources that weren’t connected.',
+              loop: 'Back and forth between sources',
+              stages: [
+                { nodes: [{ name: 'A question about a dataset entry' }] },
+                { nodes: [{ name: 'Different databases', source: true }, { name: 'Public search tools', source: true }] },
+                { nodes: [{ name: 'Pieced together by hand to form a conclusion' }] },
+              ],
+            },
           },
           {
             title: 'Understand stakeholders',
-            text: 'I talked with users and subject matter experts to identify what information was needed to interpret and use the datasets.',
+            text: 'Talking with users and subject matter experts, I focused on the questions they were trying to answer. Were they looking for specific answers, or exploring without a set question? Their questions were largely open-ended, which set the scope: a tool for finding connections rather than looking up specific answers.',
+            // a highlighted note under the stage
+            aside: {
+              label: 'In contrast',
+              text: 'In the Alzheimer’s project, researchers came with specific questions, so the design centred on getting them to answers quickly through visualization. Here, the questions were exploratory, so the design centred on helping them find connections.',
+            },
+            personasNote: 'Hypothetical personas, based on how researchers were expected to approach the data.',
+            personas: [
+              {
+                name: 'Jordan K.',
+                role: 'The Explorer',
+                team: 'Scientist / researcher',
+                color: '#1D4ED8',
+                look: { skin: '#e9b98c', hair: '#9ca3af', style: 'buzz', glasses: true }, // drawn portrait on the persona card
+                goals: [
+                  'Understand why a dataset entry is significant',
+                  'See how it connects to related research',
+                  'Get answers without mastering every database',
+                ],
+                pains: [
+                  'Has to research each answer from scratch',
+                  'Doesn’t always know which source to check next',
+                  'Loses track of where each piece came from',
+                ],
+              },
+              {
+                name: 'Morgan L.',
+                role: 'The Searcher',
+                team: 'Scientist / researcher',
+                color: '#6D28D9',
+                look: { skin: '#8a5233', hair: '#1a1410', style: 'long' },
+                goals: [
+                  'Find which piece of data is relevant to their use case',
+                  'Back up that relevance with evidence from sources',
+                  'Search without knowing in advance where the information lives',
+                ],
+                pains: [
+                  'Doesn’t know where the information exists, so can’t search a database directly',
+                  'Needs sources as evidence of relevance, not just a match',
+                  'Loses time searching in the wrong places',
+                ],
+              },
+            ],
           },
           {
             title: 'Defining the solution',
-            text: 'The relational data shaped the interface. Users came asking how things relate, so a conversation, answering in their own words and grounded in the underlying sources, fit the data better than charts would.',
+            text: 'Because users’ questions were open-ended and they often didn’t know where the information lived, the tool takes on the searching for them. Users ask in their own words; an LLM interprets the question, the tool searches databases and public search tools through a standardized protocol that processes and verifies what it finds and the answer comes back with its supporting sources.',
+            // the same research, now done by the tool
+            infoFlow: {
+              caption: 'Instead of researching each answer, users ask and the tool follows the same vetted protocol every time.',
+              stages: [
+                { label: 'Takes the user’s question as input', nodes: [{ name: 'Ask the tool' }] },
+                {
+                  arrow: 'Understand the question (LLM)',
+                  label: 'A standardized protocol for processing and verifying the answer',
+                  highlight: true,
+                  nodes: [{ name: 'Different databases', source: true }, { name: 'Public search tools', source: true }],
+                },
+                { arrow: 'Generate the answer (LLM)', nodes: [{ name: 'Output the answer with supporting sources' }] },
+              ],
+            },
           },
         ],
       },
@@ -955,26 +1041,48 @@ const allProjects = [
         stages: [
           {
             title: 'Design Question',
-            question: 'How might we build an application with a complex backend architecture and an additional layer of AI verification, while delivering a simple, intuitive front-end experience?',
+            question: 'How might we structure the way information flows from backend resources to a user’s open-ended question, so a complex backend still surfaces clear, traceable connections?',
           },
           {
             title: 'Design goals',
             list: [
-              'Make datasets easier to understand without requiring users to inspect raw data or documentation independently',
-              'Generate useful metadata and contextual descriptions',
-              'Allow users to ask questions using language relevant to their specific use case',
-              'Connect conversational responses back to the underlying data and source context',
-              'Reduce the manual effort required to interpret and explore datasets',
-              'Preserve the reliability and traceability of the information provided',
+              'Make datasets easier to understand without inspecting raw data or documentation',
+              'Let users ask questions in language relevant to their use case',
+              'Connect every answer back to its underlying data and sources',
+              'Keep the information reliable and traceable',
             ],
           },
           {
-            title: 'Retrieve',
-            text: 'I designed the RAG workflow to retrieve relevant contextual information rather than relying on the model to generate answers from memory.',
+            title: 'Map the information architecture',
+            text: 'Before building, I mapped how information would move through the system: which public APIs to call for each purpose, at what point in a request they are called and how their responses flow on to an answer.',
+            // a simplified, illustrative diagram of the system's information flow
+            infoFlow: {
+              caption: 'How a question moves through the system, simplified.',
+              stages: [
+                { nodes: [{ name: 'User question' }] },
+                { nodes: [{ name: 'Identify the purpose' }] },
+                { nodes: [{ name: 'Data' }] },
+                { nodes: [{ name: 'Parse' }, { name: 'Link' }] },
+                { nodes: [{ name: 'Relevant context' }] },
+                { nodes: [{ name: 'Generate' }, { name: 'Verify' }] },
+              ],
+            },
           },
           {
-            title: 'Converse',
-            text: 'I shaped the chatbot around users’ questions and use cases, allowing them to explore the dataset through natural-language interaction.',
+            title: 'Parse and process',
+            text: 'Each data source returned data in its own structure. I designed a processing layer that parses those responses into one consistent form, so information from different sources can be linked to dataset records and retrieved together.',
+          },
+          {
+            title: 'Retrieve',
+            text: 'I designed the RAG workflow to retrieve the relevant processed context for each question, rather than relying on the LLM to answer from its own knowledge. Before an answer is shown, it is checked against the retrieved sources to catch hallucinations.',
+          },
+          {
+            title: 'Design the answer',
+            text: [
+              'Because users’ questions were open-ended, they often didn’t know where to start, so the tool offers example questions to begin from.',
+              'Answers are structured rather than written as paragraphs. Each one uses labelled sections, such as a description, what each column means and how the data was collected, so it is quick to scan and consistent from one answer to the next.',
+              'Every answer shows the sources it drew on, so users can see where the information came from and trace it back. When the sources don’t cover a question, the tool says so rather than guessing.',
+            ],
           },
         ],
       },
@@ -983,11 +1091,11 @@ const allProjects = [
         stages: [
           {
             title: 'Validate',
-            text: 'I evaluated whether responses were useful, contextually appropriate, and grounded in the underlying information.',
+            text: 'I evaluated whether responses were useful, contextually appropriate and grounded in the underlying information.',
           },
           {
             title: 'Iterate',
-            text: 'I refined the metadata, retrieval strategy, prompts, and conversational experience based on user and subject-matter feedback.',
+            text: 'I refined the metadata, retrieval strategy, prompts and conversational experience based on user and subject-matter feedback.',
           },
         ],
       },
@@ -999,15 +1107,20 @@ const allProjects = [
   },
   {
     id: 'alzheimers',
-    comingSoon: true, // listed, greyed out and not yet openable
+    principles: ['understanding', 'mental-models'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'contributed', // shown on its Projects card: owned | contributed
+    coverDemo: 'explorer', // plays this case study's `explorer` walkthrough on its Projects card
     short: 'Alzheimer’s visualization', // its name on the Projects cards
     place: 'Boston University',
     year: '2023',
     status: 'delivered',
     theme: 'understanding',
     kind: 'Project',
-    title: 'In-Lab Alzheimer’s Research Data Explorer',
+    title: 'Organizing Research for Insight',
+    subtitle: 'Structuring an Alzheimer’s lab’s data so its connections are easy to understand', // under the title, on its card and in its case study
     tagline: 'Organizing complex disease data around the questions researchers actually ask',
+    // what sets this case study apart, shown in its header: the angle and what it shows
+    angle: { focus: 'Making quantitative research results explorable', shows: 'Front-end development, data visualization, information architecture and teamwork' },
     summary: 'A front end that organizes complex RNA-seq results around the questions researchers actually ask, so lab members without programming backgrounds could explore **gene expression, differential expression and pathway analyses** in one interface instead of fragmented files.',
     skills: ['Neurodegenerative disease research', 'HTML', 'CSS', 'JavaScript', 'Plotly.js', 'Python'],
     details: [
@@ -1015,7 +1128,7 @@ const allProjects = [
         heading: 'Challenge',
         text: [
           'The lab was investigating gene expression in relation to Alzheimer’s disease. They had collected multi-dimensional datasets for their research, but had difficulty translating the data into actionable insights.',
-          'Those insights stayed out of reach because the data was stored in fragments across separate files, with no interactive system for exploring it. The lab’s researchers needed a way to efficiently access, navigate, and interpret complex experimental datasets, and the existing storage lacked structure, interactivity, and contextual clarity.',
+          'Those insights stayed out of reach because the data was stored in fragments across separate files, with no interactive system for exploring it. The lab’s researchers needed a way to efficiently access, navigate and interpret complex experimental datasets and the existing storage lacked structure, interactivity and contextual clarity.',
         ],
         // shown in the popup as a looping scene; the file names and terms are illustrative
         files: {
@@ -1039,23 +1152,23 @@ const allProjects = [
         heading: 'Role & approach',
         text: [
           '**Front-end Developer · Scientific UX**',
-          'I worked with the broader project team to understand the purpose and structure of different genomic analyses, then designed and implemented the front-end experience that connected those analyses to the questions users were trying to answer.',
+          'My job was to architect the user flow. Researchers wanted to see information about a gene in the context of the analysis run on it, narrowed by features such as source, location and genotype. But not every analysis used the same features and which options existed depended on the data other team members were integrating into the backend.',
+          'I designed and then developed the flows that guide users through those choices, with the professor leading the lab reviewing my designs throughout.',
         ],
+        // a one-line diagram: my part within the wider team, with design, building and feedback drawn as a cycle
+        flow: {
+          owner: 'My part within the team: user flow design · front-end development',
+          steps: [
+            'Mapping analyses to their features',
+            { loop: ['Design', 'Develop', 'Professor’s feedback'] },
+          ],
+        },
       },
       {
         heading: 'Product',
         text: [
-          'A visualization platform for exploring human postmortem brain RNA-seq data related to APOE4 and Alzheimer’s disease.',
-          'The broader project was a collaborative effort, with team members working across different parts of the data analysis and platform. **My contribution focused on designing and implementing the front end of the visualization platform**, including how the different analysis types were organized, presented, and made interactive for researchers without programming backgrounds.',
-          'The platform brought together gene expression, differential expression, and pathway-level analyses into a single exploratory environment.',
-        ],
-      },
-      {
-        heading: 'Intervention',
-        text: [
-          '**I designed and coded the front end around the scientific questions each analysis was intended to answer.** My role was to understand what each analysis represented and translate that understanding into an interactive interface.',
-          'Rather than exposing the underlying datasets and analysis structure directly, I organized the experience around the questions a researcher might have.',
-          'Because each analysis required different inputs and produced different outputs, I implemented **dynamic dropdowns and controls** that changed according to the selected analysis or inquiry. This allowed users to interact with the appropriate data without having to understand how the underlying analysis had been generated.',
+          'A visualization platform for exploring human postmortem brain RNA-seq data related to APOE4 and Alzheimer’s disease. It brought gene expression, differential expression and pathway-level analyses together into a single exploratory environment.',
+          'Because each analysis required different inputs and produced different outputs, I implemented **dynamic dropdowns and controls** that changed according to the selected analysis or inquiry. Users could reach the right data without having to understand how the underlying analysis had been generated.',
           'The interaction model followed: **Research question → Analysis → Relevant controls → Visualization → Exploration**',
         ],
         // plays out in the popup as a walkthrough of the finished tool; the values are illustrative
@@ -1085,16 +1198,16 @@ const allProjects = [
               ['BIN1', '0.89', '1.03', '−0.9×'],
             ],
           },
-          caption: 'One place to ask the question: choose a gene and an analysis, and the chart and table come back together.',
+          caption: 'One place to ask the question: choose a gene and an analysis and the chart and table come back together.',
           note: 'This is a simulation of the interaction at a high level, not the tool itself. The labels and values are illustrative.',
         },
       },
       {
-        heading: 'What it revealed',
-        text: [
-          'Working on the front end showed me that scientific visualization is not simply about choosing the right chart. The interface has to account for **what the analysis means, what question it answers, and how a researcher expects to interact with that information.**',
-          'In this project, different analyses represented different ways of examining the same biological system. My role was to connect those analytical differences to the user’s experience.',
-          'It reinforced an important principle in my work: **The structure of the interface should reflect the way people use the information, not simply the way the data happens to be stored.**',
+        heading: 'Stakeholder feedback',
+        text: 'The interface was demonstrated to the team and intended users throughout and refined based on their feedback.',
+        table: [
+          { label: 'Lab members (intended users)', value: 'Could explore the RNA-seq results on their own, through one interface, without programming' },
+          { label: 'Professor (lab lead)', value: 'The completed platform met their expectations, showing the lab’s data as intended' },
         ],
       },
       { group: 'Requirement Gathering' },
@@ -1102,84 +1215,219 @@ const allProjects = [
         stages: [
           {
             title: 'Understand the existing system',
-            text: [
-              'The data behind this project was quantitative: gene expression levels, differential expression and pathway enrichment scores. Values like these only carry meaning in comparison, one gene against another, one genotype or phenotype against another.',
-              'Although the project was divided among multiple team members, I needed to understand the purpose and output of the analyses I was integrating into the front end. I mapped each analysis to the question it could answer:',
-            ],
-            table: [
-              { label: 'What is the gene’s level of expression?', value: '**CPM** · Gene expression' },
-              { label: 'Where is my gene differentially expressed?', value: '**DEG** · Differences across phenotypes or genotypes' },
-              { label: 'Which pathways are associated with these changes?', value: '**GSEA** · Pathway enrichment' },
-              { label: 'Which genes contribute most to the pathway signal?', value: '**Leading edge** · Genes driving enrichment' },
-            ],
-            after: 'This became the basis for how I structured the user experience.',
+            text: 'The data lived in separate files, organized by how it was produced rather than how researchers would use it. Answering one question meant opening and comparing files by hand.',
+            // how a researcher answered a question before the platform
+            infoFlow: {
+              caption: 'Before: one question, many files and no way to see the data visually.',
+              loop: 'Back and forth between files',
+              stages: [
+                { nodes: [{ name: 'A question about a gene' }] },
+                {
+                  nodes: [
+                    { name: 'Expression files', source: true },
+                    { name: 'Comparison files', source: true },
+                    { name: 'Pathway files', source: true },
+                  ],
+                },
+                { nodes: [{ name: 'Compared by hand, as numbers' }] },
+              ],
+            },
           },
           {
             title: 'Understand stakeholders',
-            text: 'The intended users included lab members without programming backgrounds who needed to explore the results independently.',
+            text: 'The need was less about code and more about a platform: one place where the lab could see its scattered data visually and explore it on their own.',
+            personasNote: 'Personas based on the lab’s researchers and its lead.',
+            personas: [
+              {
+                name: 'Riley P.',
+                role: 'The Researcher',
+                team: 'Lab member',
+                color: '#1D4ED8',
+                look: { skin: '#f1c7a3', hair: '#3b2a1e', style: 'long' }, // drawn portrait on the persona card
+                goals: [
+                  'See a gene’s data in one place',
+                  'Compare it across groups visually',
+                  'Explore without asking for help',
+                ],
+                pains: [
+                  'Data scattered across many files',
+                  'Numbers are hard to compare by eye',
+                  'Unsure which file answers which question',
+                ],
+              },
+              {
+                name: 'Professor',
+                role: 'The Lab Lead',
+                team: 'Leads the lab',
+                color: '#6D28D9',
+                look: { skin: '#7a4a2c', hair: '#6b7280', style: 'short', glasses: true },
+                goals: [
+                  'Give the lab one platform for its data',
+                  'Show the data accurately and as intended',
+                  'Support the lab’s research questions',
+                ],
+                pains: [
+                  'Results locked in files few could navigate',
+                  'No shared way for the lab to explore data',
+                ],
+              },
+            ],
           },
           {
             title: 'Defining the solution',
             text: [
-              'From a front-end perspective, the challenge was: **how could these different analyses be brought together into one interface without making users understand the technical structure behind them?**',
-              'The quantitative data shaped the interface. Researchers came asking how things compare, and comparing many values at once is what visuals do best, so the front end was built around interactive charts rather than tables or text.',
+              'Researchers came to compare things and comparing many values at once is what visuals do best, so the solution became one platform built around interactive charts.',
+              'I mapped each question a researcher might ask to the choices needed to answer it. Every question started with a gene, but each needed a different number of choices after it and those questions, not the files, became the structure of the experience.',
             ],
+            // the same question, answered on the platform
+            infoFlow: {
+              caption: 'After: the files consolidated behind one platform and answers shown as charts.',
+              stages: [
+                { label: 'Input', nodes: [{ name: 'A gene and a question' }] },
+                {
+                  label: 'One platform',
+                  highlight: true,
+                  nodes: [{ name: 'All the lab’s files, consolidated' }],
+                },
+                { label: 'Output', nodes: [{ name: 'Interactive charts & tables' }] },
+              ],
+            },
           },
         ],
       },
-      { group: 'Design / Development' },
+      { group: 'Goals' },
       {
         stages: [
           {
             title: 'Design Question',
-            question: 'How might we organize different types of genomic analyses around the questions researchers actually want to answer?',
+            question: 'How might we organize complex analyses around the questions researchers actually want to answer?',
           },
           {
             title: 'Design goals',
             list: [
-              'Make complex analysis results accessible to researchers without programming backgrounds',
-              'Bring multiple analysis types into a coherent exploration experience',
-              'Make the purpose of each analysis understandable',
-              'Present only the controls relevant to the selected inquiry',
-              'Connect each scientific question to the appropriate data and visualization',
-              'Allow users to explore results without needing to understand the underlying code or data structure',
+              'Make analysis results usable without programming',
+              'Bring every analysis type into one place',
+              'Show only the controls each inquiry needs',
+              'Lead each question to the right data and plot',
+            ],
+          },
+        ],
+      },
+      { group: 'Front End' },
+      {
+        stages: [
+          {
+            title: 'One path per question',
+            text: 'Once a user picks a question and a gene, the page asks for only the choices that apply, with options drawn from the data that actually exists. Some paths are short and some go deeper and each set of selections generates its own plots.',
+            infoFlow: {
+              rows: [
+                {
+                  label: 'Level of expression',
+                  stages: [{ nodes: [{ name: 'Gene' }] }, { nodes: [{ name: 'Data set' }] }, { nodes: [{ name: 'Results' }] }],
+                },
+                {
+                  label: 'Expressed differently',
+                  stages: [{ nodes: [{ name: 'Gene' }] }, { nodes: [{ name: 'Data set' }] }, { nodes: [{ name: 'Comparison' }] }, { nodes: [{ name: 'Results' }] }],
+                },
+                {
+                  label: 'Pathways',
+                  stages: [
+                    { nodes: [{ name: 'Gene' }] },
+                    { nodes: [{ name: 'Data set' }] },
+                    { nodes: [{ name: 'Comparison' }] },
+                    { nodes: [{ name: 'Brain region' }] },
+                    { nodes: [{ name: 'Reference source' }] },
+                    { nodes: [{ name: 'Results' }] },
+                  ],
+                },
+              ],
+            },
+          },
+          {
+            title: 'User flow & wireframes',
+            text: 'Round one split the choices across pages. Round two brought them onto one.',
+            // the sketches for each round; the key's numbers match the ones drawn on them
+            wireframes: [
+              {
+                label: 'Round 1',
+                userFlow: 'alz1',
+                image: 'IMG_0534.jpg',
+                alt: 'Hand-drawn wireframe of three screens. The landing page has a card for each of three analyses with a Select button and a help button. The next page lists the chosen analysis’s features with option buttons for each. The last page shows the chosen features above a chart and a table.',
+                key: [
+                  { num: 1, title: 'Analyses', text: 'One card for each.' },
+                  { num: 2, title: 'Select', text: 'Opens that analysis on the next page.' },
+                  { num: 3, title: 'Help', text: 'A help button on the landing page.' },
+                  { num: 4, title: 'Chosen analysis', text: 'Named at the top of its page.' },
+                  { num: 5, title: 'Features', text: 'The ones that analysis needs.' },
+                  { num: 6, title: 'Options', text: 'The choices for each feature.' },
+                  { num: 7, title: 'Features list', text: 'What was chosen, shown with the results.' },
+                  { num: 8, title: 'Chart', text: 'The results as a visual.' },
+                  { num: 9, title: 'Table', text: 'The data behind it.' },
+                ],
+              },
+              {
+                label: 'Round 2',
+                from: 'Moving to a single page reduced complexity in both navigation and development. It also let users change a choice or switch analyses without starting over.',
+                userFlow: 'alz2',
+                image: 'IMG_0535.jpg',
+                alt: 'Hand-drawn wireframe of one page in two states. First, a row of feature dropdowns above three cards explaining what each analysis is. Then the chosen features stay in a row at the top, with a chart and a table below.',
+                key: [
+                  { num: 1, title: 'Features in one row', text: 'Every choice is made on the same page.' },
+                  { num: 2, title: 'Dropdowns', text: 'Options depend on what was already selected.' },
+                  { num: 3, title: 'What each analysis is', text: 'Short explanations, right below the choices.' },
+                ],
+              },
             ],
           },
           {
-            title: 'Translating analysis into interaction',
-            text: 'Each analysis had different data and comparison dimensions, so I designed the controls around the specific inquiry.',
-            table: [
-              { label: 'Gene expression', value: 'Select a gene → select the relevant context → view expression' },
-              { label: 'Differential expression', value: 'Select a gene → select phenotype or genotype comparison → view differential expression' },
-              { label: 'Pathway analysis', value: 'Select a pathway or gene set → explore enrichment → investigate contributing genes' },
-            ],
-            after: 'The interface therefore guided users toward the information relevant to their current question instead of presenting every possible dataset and control simultaneously.',
+            title: 'Multi-page vs. single page',
+            text: 'Each approach puts the technical complexity in a different place. The single page meant fewer pages to connect but needed logic to keep each dropdown in step with the choices before it.',
+            compare: {
+              before: 'Multi-page',
+              after: 'Single page',
+              rows: [
+                { label: 'Selections', before: 'Passed from page to page', after: 'Kept together on one page' },
+                { label: 'Options', before: 'A page of features for each analysis', after: 'Dropdowns filtered by earlier choices' },
+                { label: 'Changing a choice', before: 'Go back and redo the steps after it', after: 'Edit it in place' },
+                { label: 'Results', before: 'Load on a separate page', after: 'Load dynamically on the same page' },
+                { label: 'Main cost', before: 'More pages to build and connect', after: 'More logic linking the controls' },
+              ],
+            },
           },
           {
-            title: 'Dynamic interface design',
-            text: [
-              'One of the main front-end challenges was that the appropriate controls differed depending on the analysis being explored. I implemented dynamic dropdowns and interface elements so that the available options changed according to the selected inquiry.',
-              'This allowed one platform to support multiple analysis types while keeping the individual workflows focused. The goal was to make the complexity of the underlying data **conditional rather than constantly visible**.',
-            ],
+            title: 'Key design features',
+            controls: {
+              fields: [
+                { name: 'Gene name', value: 'HOM', autocomplete: ['HOMER3', 'HOMER1', 'HOMER2'], marker: 1 },
+                { name: 'Inquiry type', value: 'Pathways' },
+                { name: 'Data set', value: 'Data set 1', marker: 2 },
+                { name: 'Comparison', value: 'Genotype' },
+                { name: 'Brain region', value: 'Region 1', extra: true, marker: 3 },
+              ],
+              button: 'Search',
+              key: [
+                { title: 'Gene autocomplete', text: 'so users only search for genes in the data.' },
+                { title: 'A dropdown for each choice', text: 'offering only the options that exist for that gene and question.' },
+                { title: 'Extra choices only when needed', text: 'appearing in line before Search, only for questions that use them.' },
+              ],
+              caption: 'Control with flexibility: a mock of the final controls. The values are illustrative.',
+            },
           },
           {
             title: 'Visualization',
-            text: 'Different analyses also required different visual representations, including:',
+            text: 'Each question led to the plot that answered it best:',
             chips: ['Box plots', 'Line graphs', 'Heat maps', 'Gene expression views', 'Pathway-level visualizations'],
-            after: 'My focus was not simply on displaying these plots, but on determining **where they belonged in the user’s exploration flow and what interaction should lead to them.** The visualization became the output of a question-driven interaction rather than the starting point.',
+            after: 'Each plot is the **result of a question**, not the starting point.',
           },
           {
             title: 'Front-end implementation',
-            text: 'I translated the information architecture and interaction model into the working front end. This involved:',
+            text: 'I built the working interface, coordinating with the team members behind the data:',
             bullets: [
-              'Structuring the analysis-specific views',
-              'Implementing dynamic controls',
-              'Connecting user selections to the appropriate data views',
-              'Building the interaction flow between analysis types',
-              'Integrating the visualizations into the interface',
-              'Iterating on the front end as the underlying analysis and data structures evolved',
+              'A view for each question, with controls that adapt',
+              'Every choice connected to the right data',
+              'Visualizations integrated into the page',
+              'Updates as the data evolved',
             ],
-            after: 'Because the project was collaborative, this also required coordinating with team members responsible for the underlying analyses and data.',
           },
         ],
       },
@@ -1205,22 +1453,36 @@ const allProjects = [
         text: [
           'My contribution turned multiple types of analysis into a **coherent front-end exploration experience**.',
           'Lab members without programming backgrounds could interact with the available RNA-seq analyses through a unified interface rather than working directly with fragmented analysis outputs.',
-          'The project demonstrated my ability to work at the intersection of **scientific understanding, information architecture, interaction design, visualization, and front-end development**.',
+          'The project demonstrated my ability to work at the intersection of **scientific understanding, information architecture, interaction design, visualization and front-end development**.',
+        ],
+      },
+      {
+        heading: 'What it revealed',
+        text: [
+          'Working on the front end showed me that scientific visualization is not simply about choosing the right chart. The interface has to account for **what the analysis means, what question it answers and how a researcher expects to interact with that information.**',
+          'In this project, different analyses represented different ways of examining the same biological system. My role was to connect those analytical differences to the user’s experience.',
+          'It reinforced an important principle in my work: **The structure of the interface should reflect the way people use the information, not simply the way the data happens to be stored.**',
         ],
       },
     ],
   },
   {
     id: 'ucsc',
-    comingSoon: true, // listed, greyed out and not yet openable
+    hidden: true, // off for now
+    principles: ['depth', 'understanding'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'owned', // shown on its Projects card: owned | contributed
+    cover: 'docs/ucsc.png', // its card's image: a still of the redesign
     short: 'Genome Browser', // its name on the Projects cards
     place: 'Independent',
     year: '2026',
     status: 'concept',
     theme: 'navigation',
     kind: 'Project',
-    title: 'UCSC Genome Browser Reimagined',
+    title: 'Keeping the Depth, Losing the Clutter',
+    subtitle: 'Reimagining the UCSC Genome Browser', // under the title, on its card and in its case study
     tagline: 'A self-initiated redesign exploring density and hierarchy in scientific tooling',
+    // what sets this case study apart, shown in its header: the angle and what it shows
+    angle: { focus: 'Restructuring an existing expert tool without losing its depth', shows: 'UX research, heuristic evaluation, redesign and concept testing' },
     summary: 'A self-initiated redesign of the UCSC Genome Browser that structures its density rather than removing it. In a small concept test, **all 3 users** rated it more efficient than the original, with an average of **4.7 / 5** for interface clarity.',
     skills: ['Claude', 'Figma', 'React.js', 'Heuristic evaluation', 'Survey design'],
     meta: 'Bioinformatics Tooling · Design exploration, tested concept · Live front-end prototype, no backend',
@@ -1230,7 +1492,7 @@ const allProjects = [
         text: [
           'The UCSC Genome Browser is a highly powerful tool that often presents a steep learning curve. While it contains extensive functionality, it can be difficult to navigate without prior expertise, effectively adding cognitive load on top of the research itself.',
           'This raised a question for me: **is this friction an inherent limitation of the system, or a solvable design problem?**',
-          'The current interface can be overwhelming, causing cognitive overload, inefficient navigation, and missed insights due to poor hierarchy and a lack of context-aware guidance.',
+          'The current interface can be overwhelming, causing cognitive overload, inefficient navigation and missed insights due to poor hierarchy and a lack of context-aware guidance.',
         ],
         // shown in the popup as a looping scene of a crowded interface
         dense: {
@@ -1245,7 +1507,7 @@ const allProjects = [
       },
       {
         heading: 'Role & approach',
-        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible, and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
+        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
         // a one-line diagram: every stage under one person, with design, development and testing drawn as a cycle
         flow: {
           owner: 'One person throughout: product owner · designer · developer',
@@ -1265,7 +1527,7 @@ const allProjects = [
         heading: 'Intervention',
         text: [
           'I redesigned the interface around the idea that **complexity does not necessarily need to be removed; it needs to be structured.**',
-          'The opportunity was to improve navigation, reduce cognitive load, and enhance comprehension by introducing context-aware interactions, better hierarchy, and guided workflows.',
+          'The opportunity was to improve navigation, reduce cognitive load and enhance comprehension by introducing context-aware interactions, better hierarchy and guided workflows.',
         ],
         chips: [
           'Progressive disclosure',
@@ -1290,7 +1552,7 @@ const allProjects = [
         text: [
           'This exploration revealed that the core problem in the UCSC Browser is not missing features. It is **density without hierarchy.**',
           'Small structural changes (progressive disclosure, visible active state, contextual labels) had an outsized effect on how navigable the interface felt.',
-          'It also reinforced something I had begun noticing in scientific software more broadly: **A tool can contain everything a researcher needs and still create friction if the interface does not help users understand where they are, what they can do, and what is relevant at that moment.**',
+          'It also reinforced something I had begun noticing in scientific software more broadly: **A tool can contain everything a researcher needs and still create friction if the interface does not help users understand where they are, what they can do and what is relevant at that moment.**',
         ],
       },
       { group: 'Requirement Gathering' },
@@ -1368,7 +1630,7 @@ const allProjects = [
           },
           {
             title: 'Vibe coding',
-            text: 'I built the redesign in React.js, using the browser directly as the prototyping environment. Vibe coding let the interface decisions stay grounded in real interaction behavior rather than static mockups, making it faster to validate layout density, toggle responsiveness, and the AI search integration.',
+            text: 'I built the redesign in React.js, using the browser directly as the prototyping environment. Vibe coding let the interface decisions stay grounded in real interaction behavior rather than static mockups, making it faster to validate layout density, toggle responsiveness and the AI search integration.',
           },
         ],
       },
@@ -1377,7 +1639,7 @@ const allProjects = [
         stages: [
           {
             title: 'Concept testing',
-            text: 'I shared the live prototype with 3 users at varying familiarity levels, from active users to those familiar but not regular, and asked them to explore freely before completing a short survey. The goal was directional signal, not statistical proof.',
+            text: 'I shared the live prototype with 3 users at varying familiarity levels, from active users to those familiar but not regular and asked them to explore freely before completing a short survey. The goal was directional signal, not statistical proof.',
           },
           {
             title: 'Feedback',
@@ -1391,7 +1653,7 @@ const allProjects = [
             after: 'Prototype review: 3 users, a 5-point scale, collected with Google Forms.',
             quotes: [
               'Less crowded — I didn’t have to refresh the page to show tracks.',
-              'Updated interface, and responsive.',
+              'Updated interface and responsive.',
               'Descriptions for each section help novices and serve as a refresher for familiar users. It updates automatically when you adjust a track.',
             ],
           },
@@ -1419,6 +1681,8 @@ const allProjects = [
   },
   {
     id: 'posters',
+    principles: ['access', 'depth'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'owned', // shown on its Projects card: owned | contributed
     hidden: true, // off for now, while it's reworked
     short: 'Poster companion', // its name on the Projects cards
     place: 'Independent',
@@ -1428,26 +1692,28 @@ const allProjects = [
     kind: 'Project',
     title: 'AI-Powered Short-Form Companion for Scientific Posters',
     tagline: 'Making dense research easier to take in at a glance',
-    summary: 'A two-sided product concept: researchers generate and review an AI-written, plain-language companion for their poster, designed to take **under five minutes**, and attendees scan a QR code to grasp the research **in seconds**. Built as a working prototype, not yet tested with users.',
+    // what sets this case study apart, shown in its header: the angle and what it shows
+    angle: { focus: 'A two-sided product for presenters and attendees', shows: 'Product concepting, AI-generated content and designing for two user groups' },
+    summary: 'A two-sided product concept: researchers generate and review an AI-written, plain-language companion for their poster, designed to take **under five minutes** and attendees scan a QR code to grasp the research **in seconds**. Built as a working prototype, not yet tested with users.',
     skills: ['React.js', 'LLMs', 'User flow design'],
     meta: 'Research Communication · Design exploration, untested concept',
     details: [
       {
         heading: 'Challenge',
         text: [
-          'Scientific posters are designed for depth, but conference sessions are navigated at speed. Attendees move between dozens of posters, conversations, and unfamiliar topics, often without enough time or context to determine what is relevant to them.',
+          'Scientific posters are designed for depth, but conference sessions are navigated at speed. Attendees move between dozens of posters, conversations and unfamiliar topics, often without enough time or context to determine what is relevant to them.',
           'At the same time, presenters have limited ways to communicate the core of their work without repeatedly explaining the same information throughout a session.',
           'The challenge was therefore two-sided: **how could a companion make research faster to understand without creating another burden for the researcher who has to create it?**',
         ],
         // shown in the popup as a looping scene at a poster session
         poster: {
           questions: ['What is this actually about?', 'What does this figure show?', 'Is this relevant to me?'],
-          caption: 'Minutes at a single poster, and still unsure what it says or whether it matters to them.',
+          caption: 'Minutes at a single poster and still unsure what it says or whether it matters to them.',
         },
       },
       {
         heading: 'Role & approach',
-        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible, and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
+        text: 'I owned the project end to end as its sole product owner, designer and developer: from stakeholder interviews and requirements through design, development, rollout and ongoing maintenance. Design, development and testing ran together rather than one after the other, with the frontend and backend built in parallel, so each prototype was tested against what was technically possible and each technical constraint shaped the next design. After rollout, the tool continued to be maintained and improved.',
         // a one-line diagram: every stage under one person, with design, development and testing drawn as a cycle
         flow: {
           owner: 'One person throughout: product owner · designer · developer',
@@ -1467,13 +1733,13 @@ const allProjects = [
         heading: 'Intervention',
         text: [
           'I explored a digital companion that sits alongside the existing poster rather than changing the poster itself.',
-          'Researchers submit existing research content and review an AI-generated companion before publishing it. Attendees scan a QR code on the poster to access a mobile experience containing a plain-language summary, key findings, defined terms, figures, and links to the underlying research.',
+          'Researchers submit existing research content and review an AI-generated companion before publishing it. Attendees scan a QR code on the poster to access a mobile experience containing a plain-language summary, key findings, defined terms, figures and links to the underlying research.',
           'The product was designed around a key constraint: **the author experience needed to be low-effort enough to encourage adoption, while the attendee experience needed to provide enough value to justify the additional interaction.**',
         ],
         // shown in the popup as a looping scene of the companion being opened from the poster
         companion: {
           verdict: ['Now I get it.', 'This is relevant to me.'],
-          caption: 'One scan, and a short plain-language companion sits alongside the poster: a summary, key findings, defined terms, a figure and a link to the research.',
+          caption: 'One scan and a short plain-language companion sits alongside the poster: a summary, key findings, defined terms, a figure and a link to the research.',
           note: 'This is a simulation of the interaction at a high level, not the tool itself. The content is shown as placeholders.',
         },
       },
@@ -1482,7 +1748,7 @@ const allProjects = [
         text: [
           'The core product challenge was not simply how to summarize scientific research with AI. It was how to design a communication layer that works across **two different contexts of use**.',
           'For researchers, the value depends on minimizing preparation effort and maintaining control over how their work is represented. For attendees, the value depends on reducing the effort required to understand enough of the research to decide whether to engage further.',
-          'This shifted the design focus from **“How can AI summarize a poster?”** to **“What information does each side need, and how should the system connect them?”**',
+          'This shifted the design focus from **“How can AI summarize a poster?”** to **“What information does each side need and how should the system connect them?”**',
         ],
       },
       { group: 'Requirement Gathering' },
@@ -1497,7 +1763,7 @@ const allProjects = [
               { label: 'AI-generated digital artifact', value: 'A poster-specific companion accessed through a QR code.' },
             ],
             after: [
-              'The digital artifact was selected because it could remain connected to the original research, extend beyond the physical session, and scale without printing or physical management.',
+              'The digital artifact was selected because it could remain connected to the original research, extend beyond the physical session and scale without printing or physical management.',
               'The tradeoff was presenter effort. This became an explicit product constraint: **setup should take less than five minutes and require no technical or design expertise.**',
             ],
           },
@@ -1551,7 +1817,7 @@ const allProjects = [
             title: 'Author interface',
             text: [
               'A lightweight web experience for pre-conference setup.',
-              'Researchers provide their existing research content, including the title, abstract, methods, and key findings. AI structures this information into the companion, which the researcher can review and adjust before publishing.',
+              'Researchers provide their existing research content, including the title, abstract, methods and key findings. AI structures this information into the companion, which the researcher can review and adjust before publishing.',
             ],
           },
           {
@@ -1569,7 +1835,7 @@ const allProjects = [
           {
             title: 'Prototype',
             text: [
-              'I prototyped the author interface, attendee artifact, and AI summarization workflow in React to explore whether the proposed experience could work as a connected product rather than as an isolated AI feature.',
+              'I prototyped the author interface, attendee artifact and AI summarization workflow in React to explore whether the proposed experience could work as a connected product rather than as an isolated AI feature.',
               'The prototype focused on testing the **interaction model and product concept**, rather than treating the AI output as a validated measure of comprehension.',
             ],
           },
@@ -1590,8 +1856,8 @@ const allProjects = [
         heading: 'Result',
         text: [
           '**Working prototype · Untested concept**',
-          'The prototype demonstrates a two-sided product model connecting researcher input, AI-generated content, and attendee access through a QR-linked mobile experience.',
-          'No formal user testing has been conducted yet. The most important assumptions to validate are whether the companion actually improves **comprehension speed**, whether it helps attendees make better decisions about which research to engage with, and whether the author setup is sufficiently low-effort to encourage adoption.',
+          'The prototype demonstrates a two-sided product model connecting researcher input, AI-generated content and attendee access through a QR-linked mobile experience.',
+          'No formal user testing has been conducted yet. The most important assumptions to validate are whether the companion actually improves **comprehension speed**, whether it helps attendees make better decisions about which research to engage with and whether the author setup is sufficiently low-effort to encourage adoption.',
           'The next step would be testing both sides of the product with researchers and conference attendees to determine whether the proposed communication layer solves a meaningful problem or simply adds another layer to the poster experience.',
         ],
       },
@@ -1601,19 +1867,24 @@ const allProjects = [
   // TODO: the titles are placeholders. Replace them with the podcast's and the art account's names.
   {
     id: 'podcast',
+    principles: ['access'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'co-owned', // shown on its Projects card: owned | contributed | co-owned
+    comingSoon: true, // listed, greyed out and not yet openable
+    short: 'Podcast', // its name on the card's image placeholder
     place: 'Independent',
-    hidden: true, // not released yet
     year: '2026',
     status: 'soon',
     theme: 'understanding',
     kind: 'Hobby',
-    title: 'Podcast on Accessible Science Communication',
-    tagline: 'Combining practices from psychology, public health, and biotech',
+    title: 'Podcast',
+    // the line under its title on the Projects card
+    angle: { focus: 'Technology can change what’s possible, but how we design it shapes what’s possible for people.' },
+    tagline: 'Combining practices from psychology, public health and biotech',
     skills: ['Podcast production', 'Product management'],
     details: [
       {
         heading: 'About',
-        text: 'Conversations on how we can combine practices from psychology, public health, and biotech to make communication more accessible in our fields.',
+        text: 'Conversations on how we can combine practices from psychology, public health and biotech to make communication more accessible in our fields.',
       },
       { heading: 'Where to listen', socials: ['spotify'] },
     ],
@@ -1650,7 +1921,7 @@ const allProjects = [
               question: 'Can someone just show me?',
             },
           ],
-          caption: 'Accurate, and impossible to picture: for a general audience, the terms pile up faster than the idea comes through.',
+          caption: 'Accurate and impossible to picture: for a general audience, the terms pile up faster than the idea comes through.',
         },
       },
       {
@@ -1668,14 +1939,20 @@ const allProjects = [
   },
   {
     id: 'academy-volunteer',
+    principles: ['mental-models'], // the design principles it shows best, tagged on its Projects card
+    ownership: 'contributed', // shown on its Projects card: owned | contributed
+    coverDemo: 'files', // plays this case study's challenge animation (`files`) on its Projects card
     short: 'User flow design', // its name on the Projects cards
     place: 'California Academy of Sciences',
     year: '2026',
     status: 'testing',
     theme: 'navigation',
     kind: 'Volunteer',
-    title: 'UX Critic & Interface Designer',
+    title: 'Connecting Records to Real Tasks',
+    subtitle: 'Designing flows around how people think for natural history collections', // under the title, on its card and in its case study
     tagline: 'California Academy of Sciences · Scientific Computing Department',
+    // what sets this case study apart, shown in its header: the angle and what it shows
+    angle: { focus: 'Designing user flows for data already in a system', shows: 'User flow design, interaction testing and UX critique' },
     skills: ['UX critique', 'User flow design', 'Flow diagram', 'Interaction testing', 'Bug reporting'],
     details: [
       {
@@ -1686,7 +1963,7 @@ const allProjects = [
         heading: 'Challenge',
         text: [
           'I joined a project where the data had already been integrated into the system. What had not been worked out was how people would move through it: the user flows still needed defining and designing.',
-          'So the work runs from the data outward. Starting from what is already stored, I work out how each piece should map to a step a user takes, and design the flow around that.',
+          'So the work runs from the data outward. Starting from what is already stored, I work out how each piece should map to a step a user takes and design the flow around that.',
         ],
         // shown in the popup as a looping scene; the windows are left untitled (the names only tell them apart here)
         files: {
@@ -1729,7 +2006,7 @@ export const skillById = Object.fromEntries(skills.map((s) => [s.id, s]));
 export const themeById = Object.fromEntries(themes.map((t) => [t.id, t]));
 export const statusById = Object.fromEntries(statuses.map((st) => [st.id, st]));
 
-// A project's themes as a list, and how to label them in one line.
+// A project's themes as a list and how to label them in one line.
 export const themesOf = (project) => [].concat(project.theme);
 export const themeTag = (project) => {
   const own = themesOf(project).map((id) => themeById[id]);

@@ -8,9 +8,11 @@ const TYPING_MS = 1800; // how long the typing dots show
 // the `gap` since the last message, the time `elapsed` since the first, a `card` of labelled
 // placeholder rows, the `sources` it drew on and whether it was `verified`), a `caption`, and
 // optionally a `header` person to show in place of the first speaker and a `note` (a disclaimer).
-export default function ChatDemo({ chat }) {
+// `paused` holds it still with the first `stillAt` messages showing (as on a Projects card, until
+// Preview is pressed).
+export default function ChatDemo({ chat, paused = false, stillAt = 0 }) {
   const { people, messages, caption, note } = chat;
-  const [count, setCount] = useState(0); // how many messages are showing
+  const [count, setCount] = useState(paused ? Math.min(stillAt, messages.length) : 0); // how many messages are showing
   const [typing, setTyping] = useState(false);
   const [started, setStarted] = useState(false);
   const [run, setRun] = useState(0);
@@ -29,7 +31,7 @@ export default function ChatDemo({ chat }) {
 
   // Each step: wait, show the next person typing, then show their message.
   useEffect(() => {
-    if (!started) return undefined;
+    if (!started || paused) return undefined;
     if (reducedMotion) {
       setCount(messages.length);
       return undefined;
@@ -45,7 +47,7 @@ export default function ChatDemo({ chat }) {
       clearTimeout(typingTimer);
       clearTimeout(messageTimer);
     };
-  }, [started, count, run, reducedMotion, messages.length]);
+  }, [started, paused, count, run, reducedMotion, messages.length]);
 
   // Keep the newest message in view.
   useEffect(() => {
