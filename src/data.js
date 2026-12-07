@@ -848,7 +848,6 @@ const allProjects = [
     principles: ['access', 'understanding'], // the design principles it shows best, tagged on its Projects card
     ownership: 'owned', // shown on its Projects card: owned | contributed
     coverDemo: 'chat', // its card shows the case study's chat, held after the first answer until Preview is pressed
-    hidden: true, // off for now
     short: 'RAG chatbot', // its name on the Projects cards
     place: 'Thermo Fisher Scientific',
     year: '2025',
@@ -944,11 +943,23 @@ const allProjects = [
         },
       },
       {
-        heading: 'What testing showed',
-        text: [
-          'The approach helped users view datasets in context of one another and draw connections across them.',
-          'By bringing contextual information and exploratory interactions into one place, the system reduced the need to piece together information from separate datasets and documentation. Combining metadata generation, conversational querying and data exploration supported multiple ways for users to build context and investigate questions relevant to their needs.',
+        heading: 'Stakeholder feedback',
+        text: 'The tool was presented to an audience from across the organization, which showed what different teams could make of the same data.',
+        table: [
+          { label: 'Product teams', value: 'Value in streamlining work toward innovation' },
+          { label: 'R&D', value: 'Value in streamlining research' },
+          { label: 'Across teams', value: 'Seen as a tool for forming connections across data' },
         ],
+        // the before and after, in the steps it takes to answer a question
+        compare: {
+          before: 'Before',
+          after: 'With the tool',
+          rows: [
+            { label: 'Finding information', before: 'Search several databases and public tools', after: 'Ask one question' },
+            { label: 'Putting it together', before: 'By hand', after: 'Done by the tool' },
+            { label: 'Sources', before: 'Tracked by the user', after: 'Shown with every answer' },
+          ],
+        },
       },
       { group: 'Requirement Gathering' },
       {
@@ -1036,7 +1047,7 @@ const allProjects = [
           },
         ],
       },
-      { group: 'Design / Development' },
+      { group: 'Goals' },
       {
         stages: [
           {
@@ -1053,28 +1064,24 @@ const allProjects = [
             ],
           },
           {
-            title: 'Map the information architecture',
-            text: 'Before building, I mapped how information would move through the system: which public APIs to call for each purpose, at what point in a request they are called and how their responses flow on to an answer.',
-            // a simplified, illustrative diagram of the system's information flow
-            infoFlow: {
-              caption: 'How a question moves through the system, simplified.',
-              stages: [
-                { nodes: [{ name: 'User question' }] },
-                { nodes: [{ name: 'Identify the purpose' }] },
-                { nodes: [{ name: 'Data' }] },
-                { nodes: [{ name: 'Parse' }, { name: 'Link' }] },
-                { nodes: [{ name: 'Relevant context' }] },
-                { nodes: [{ name: 'Generate' }, { name: 'Verify' }] },
-              ],
-            },
+            title: 'Technical goals',
+            // TODO confirm: drafted from the case study's own reasoning; adjust to what the build actually aimed for
+            list: [
+              'Ground every answer in retrieved sources, not the LLM’s own knowledge',
+              'Check each answer against its sources before it is shown',
+              'Process every source into one shared structure so information can be linked',
+              'Keep the pipeline modular so new data sources can be added',
+            ],
           },
+        ],
+      },
+      { group: 'Front End' },
+      {
+        stages: [
           {
-            title: 'Parse and process',
-            text: 'Each data source returned data in its own structure. I designed a processing layer that parses those responses into one consistent form, so information from different sources can be linked to dataset records and retrieved together.',
-          },
-          {
-            title: 'Retrieve',
-            text: 'I designed the RAG workflow to retrieve the relevant processed context for each question, rather than relying on the LLM to answer from its own knowledge. Before an answer is shown, it is checked against the retrieved sources to catch hallucinations.',
+            title: 'User flow',
+            // the path a user takes, drawn in UserFlow.jsx
+            wireframes: [{ label: 'User flow', userFlow: 'rag1' }],
           },
           {
             title: 'Design the answer',
@@ -1083,6 +1090,32 @@ const allProjects = [
               'Answers are structured rather than written as paragraphs. Each one uses labelled sections, such as a description, what each column means and how the data was collected, so it is quick to scan and consistent from one answer to the next.',
               'Every answer shows the sources it drew on, so users can see where the information came from and trace it back. When the sources don’t cover a question, the tool says so rather than guessing.',
             ],
+          },
+        ],
+      },
+      { group: 'Backend' },
+      {
+        stages: [
+          {
+            title: 'Backend flow',
+            text: 'Most of the work sat behind the chat. Level 1 shows the core path. Level 2 looks deeper at the same path: what each question is for, which sources it calls, how their data is parsed and linked, whether the sources cover the question and the check against them before an answer is shown.',
+            // the same backend flow at two levels of depth (drawn in UserFlow.jsx)
+            wireframes: [
+              { label: 'Level 1', userFlow: 'ragb1' },
+              { label: 'Level 2', userFlow: 'ragb2', legend: 'Detail shown at this level' },
+            ],
+          },
+          {
+            title: 'Map the information architecture',
+            text: 'Before building, I mapped how information would move through the system: which public APIs to call for each purpose, at what point in a request they are called and how their responses flow on to an answer.',
+          },
+          {
+            title: 'Parse and process',
+            text: 'Each data source returned data in its own structure. I designed a processing layer that parses those responses into one consistent form, so information from different sources can be linked to dataset records and retrieved together.',
+          },
+          {
+            title: 'Retrieve',
+            text: 'I designed the RAG workflow to retrieve the relevant processed context for each question, rather than relying on the LLM to answer from its own knowledge. Before an answer is shown, it is checked against the retrieved sources to catch hallucinations.',
           },
         ],
       },

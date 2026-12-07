@@ -6747,24 +6747,28 @@ button.work-body:focus-visible {
   }
 }
 
-/* Before and after: two cards side by side, the "after" one tinted in the accent. */
+/* Before and after: two cards side by side, both in the same light blue. */
 .compare {
+  --compare-fill: #eff6ff;
+  --compare-line: #bfdbfe;
+  --compare-head: #1d4ed8;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
 
-.compare-card {
-  padding: 14px 16px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+:root[data-theme='dark'] .compare {
+  --compare-fill: rgba(96, 165, 250, 0.1);
+  --compare-line: rgba(147, 197, 253, 0.3);
+  --compare-head: #93c5fd;
 }
 
-.compare-card.is-after {
-  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+.compare-card {
+  padding: 14px 16px;
+  background: var(--compare-fill);
+  border: 1px solid var(--compare-line);
+  border-radius: 12px;
 }
 
 .compare-head {
@@ -6772,11 +6776,7 @@ button.work-body:focus-visible {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-}
-
-.compare-card.is-after .compare-head {
-  color: var(--accent);
+  color: var(--compare-head);
 }
 
 .compare-card dl {
